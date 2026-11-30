@@ -475,7 +475,7 @@ window.CAIRN_COPY.fr = {
       label: "Recette sélectionnée",
       // Le bouton au-dessus de la fiche, avec une flèche, comme sur la page de la pile.
       // La fiche est ouverte au départ ; le bouton la ferme et le tableau prend toute la largeur.
-      title: "Fiche de déploiement",
+      title: "Fiche de configuration",
       // La petite étiquette au-dessus du nom du modèle, comme « Composant » sur la page de la pile.
       kind: "Recette",
       // Le nom du × en haut à droite de la fiche.
