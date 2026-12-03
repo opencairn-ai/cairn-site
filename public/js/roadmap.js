@@ -9,7 +9,7 @@
  * workstreams.
  *
  * A group starts with its row: the time. A row:
- * the title and, right after it, its sentence (if the item has one), the workstream, and the
+ * the title and, on the next line, its sentence (if the item has one), the workstream, and the
  * layer as a link to the stack page. The rows open nothing, so they have no
  * hover and no arrow (the arrow is for the rows of a table with a card).
  */
@@ -115,10 +115,8 @@
     if (tag) where.append(" · ", tag.cloneNode(true));
     return el("tr", "roadmap-item", [
       el("td", "roadmap-cell-item", [
-        el("span", "roadmap-item__name", [
-          el("span", "roadmap-item__title", title),
-          sentence && el("span", "roadmap-item__text", sentence),
-        ]),
+        el("span", "roadmap-item__title", title),
+        sentence && el("span", "roadmap-item__text", sentence),
         where,
       ]),
       el("td", "roadmap-cell-nowrap", workstreamName),

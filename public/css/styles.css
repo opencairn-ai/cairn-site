@@ -3512,15 +3512,12 @@ h1 {
 .roadmap-table th:last-child { padding-right: 0.8rem; }
 .roadmap-table td { vertical-align: baseline; }
 
-/* The item: its title at 16px medium, then its sentence right after it, 14px in
-   the caption grey, so most rows are one line, as an issue list. When the two do
-   not fit on one line, the whole sentence goes to the next line (it never breaks
-   in the middle after the title). */
+/* The item: its title at 16px medium on one line, its sentence on the next line,
+   14px in the caption grey, as the model and its publisher on the Recipes page. */
 .data-table td.roadmap-cell-item { font-size: 1rem; }
-.roadmap-item__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-.roadmap-item__title { font-weight: 500; overflow-wrap: break-word; }
+.roadmap-item__title { display: block; font-weight: 500; overflow-wrap: break-word; }
 .roadmap-item__text,
-.roadmap-item__where { display: block; color: var(--color-text-muted); font-size: 0.875rem; }
+.roadmap-item__where { display: block; margin-top: 0.15em; color: var(--color-text-muted); font-size: 0.875rem; }
 /* "Workstream · Layer" under the title shows only in the list form (see the end). */
 .roadmap-item__where { display: none; margin-top: 0.4em; }
 
@@ -3565,9 +3562,6 @@ h1 {
   .roadmap-table thead { display: none; }
   .roadmap-table td:not(:first-child) { display: none; }
   /* The list: the sentence under the title, then "Workstream · Layer". */
-  .roadmap-item__name { display: block; }
-  .roadmap-item__title { display: block; }
-  .roadmap-item__text { margin-top: 0.15em; }
   .roadmap-table .roadmap-item__where { display: block; }
   .roadmap-table .roadmap-group__head th { position: static; }
   .roadmap-table tbody:first-of-type .roadmap-group__head th { box-shadow: inset 0 -1px 0 var(--panel-line); border-radius: calc(0.71rem - 1px) calc(0.71rem - 1px) 0 0; }
