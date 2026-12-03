@@ -137,6 +137,27 @@ are in the card. Change the 840px when columns are added or renamed.
 A column title with an explanation: `<span class="explain">Context</span>`
 (the ⓘ comes from CSS; the pop-up from the page script).
 
+**Rows that open nothing.** A table with no card (the Roadmap) leaves out the
+`data-table__row` class: its rows have no hover, no pointer and no › arrow. The
+arrow is drawn only on a `data-table__row`.
+
+**Groups.** Rows in groups (the Roadmap: Now, Next, Later) are one `tbody` for
+each group, which starts with a group row: a `th scope="rowgroup"` across all the
+columns, on the band of the column titles, with the name of the group in the title
+ink and a short sentence in the caption grey. It stays under the column titles
+while the rows scroll. A group with no rows keeps its group row and says so.
+
+```html
+<tbody class="roadmap-group roadmap-group--now">
+  <tr class="roadmap-group__head"><th scope="rowgroup" colspan="3">…</th></tr>
+  <tr class="roadmap-item">…</tr>
+</tbody>
+```
+
+The Roadmap's item column takes 60% and wraps (a title and a sentence), the other
+columns share the rest; its panel becomes a list at 640px (its own container,
+`roadmap-panel`), with "workstream · layer" under each item.
+
 ## 6. Yes / no marks
 
 A check (yes) or a cross (no). In a table cell the word is for screen readers;

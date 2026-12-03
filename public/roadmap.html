@@ -36,7 +36,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=282">
+<link rel="stylesheet" href="css/styles.css?v=283">
 </head>
 <body data-page="roadmap">
 <div class="page">
@@ -73,45 +73,44 @@
     </div>
   </header>
 
-  <!-- The intro, then the roadmap of the stack. -->
+  <!-- The intro, the section bar, then the roadmap of the stack. -->
   <main>
-    <section class="intro roadmap-intro">
+    <section class="intro">
       <h1 data-text="roadmap.title"></h1>
       <p class="page-lead" data-text="roadmap.lead"></p>
     </section>
 
-    <!-- The roadmap: a list in three parts (now, next, later), one line for each
-         item, as an issue list in a repository. All the texts are under `roadmap`
-         in the copy files; the script (js/roadmap.js) makes the workstream
-         buttons and puts the items in each part. -->
+    <!-- The section bar (shared with the stack and Recipes pages): the heading and the hint. -->
+    <div class="section-bar">
+      <div class="section-bar__text">
+        <h2 class="section-heading" data-text="roadmap.heading"></h2>
+        <p class="hint" data-text="roadmap.hint"></p>
+      </div>
+    </div>
+
+    <!-- The roadmap: the toolbar with the filter pills, then the data table, in
+         three groups (now, next, later), one row for each item. All the texts are
+         under `roadmap` in the copy files; the script (js/roadmap.js) makes the
+         filters and draws one group of rows for each time. -->
     <div class="roadmap" id="roadmap">
-      <div class="roadmap-filters" id="roadmap-filters" role="group" data-aria-label="roadmap.filtersLabel"></div>
+      <div class="toolbar">
+        <div class="filters" id="roadmap-filters" role="group" data-aria-label="roadmap.filters.label"></div>
+      </div>
 
-      <section class="roadmap-part" data-when="now" aria-labelledby="roadmap-now">
-        <div class="roadmap-part__head">
-          <h2 class="roadmap-part__name" id="roadmap-now" data-text="roadmap.times.now.name"></h2>
-          <p class="roadmap-part__text" data-text="roadmap.times.now.text"></p>
+      <section class="data-panel roadmap-panel" aria-labelledby="roadmap-list-name">
+        <!-- The name of the list is for screen readers only. -->
+        <h2 class="sr-only" id="roadmap-list-name" data-text="roadmap.listLabel"></h2>
+        <div class="data-panel__scroll">
+          <table class="data-table roadmap-table" id="roadmap-table">
+            <thead>
+              <tr>
+                <th scope="col" data-text="roadmap.columns.item"></th>
+                <th scope="col" data-text="roadmap.columns.workstream"></th>
+                <th scope="col" data-text="roadmap.columns.layer"></th>
+              </tr>
+            </thead>
+          </table>
         </div>
-        <ul class="roadmap-part__items"></ul>
-        <p class="roadmap-part__empty" data-text="roadmap.empty" hidden></p>
-      </section>
-
-      <section class="roadmap-part" data-when="next" aria-labelledby="roadmap-next">
-        <div class="roadmap-part__head">
-          <h2 class="roadmap-part__name" id="roadmap-next" data-text="roadmap.times.next.name"></h2>
-          <p class="roadmap-part__text" data-text="roadmap.times.next.text"></p>
-        </div>
-        <ul class="roadmap-part__items"></ul>
-        <p class="roadmap-part__empty" data-text="roadmap.empty" hidden></p>
-      </section>
-
-      <section class="roadmap-part" data-when="later" aria-labelledby="roadmap-later">
-        <div class="roadmap-part__head">
-          <h2 class="roadmap-part__name" id="roadmap-later" data-text="roadmap.times.later.name"></h2>
-          <p class="roadmap-part__text" data-text="roadmap.times.later.text"></p>
-        </div>
-        <ul class="roadmap-part__items"></ul>
-        <p class="roadmap-part__empty" data-text="roadmap.empty" hidden></p>
       </section>
 
       <!-- Under the list, two buttons: contribute on GitHub, and an email to give feedback. -->
@@ -135,9 +134,9 @@
 
 </div>
 
-<script src="copy/en.js?v=115"></script>
-<script src="copy/fr.js?v=118"></script>
+<script src="copy/en.js?v=116"></script>
+<script src="copy/fr.js?v=119"></script>
 <script src="js/app.js?v=92"></script>
-<script src="js/roadmap.js?v=6"></script>
+<script src="js/roadmap.js?v=7"></script>
 </body>
 </html>

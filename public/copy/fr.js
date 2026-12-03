@@ -499,15 +499,34 @@ window.CAIRN_COPY.fr = {
   roadmap: {
     title: "La feuille de route de la pile",
     lead: "Ce que nous construisons maintenant, ce qui vient ensuite, et où va la pile après.",
-    // Le bouton d’e-mail sous la liste, à côté du bouton GitHub.
+    // La barre de section au-dessus du tableau : le titre, et l’indication dessous.
+    heading: "Suivez le travail sur LaStack",
+    hint: "Sélectionnez une couche pour la voir sur la page de la pile.",
+    // Le nom du tableau, pour les lecteurs d’écran.
+    listLabel: "Les éléments de la feuille de route",
+    // Le bouton d’e-mail sous le tableau, à côté du bouton GitHub.
     feedback: "Dites-nous ce qui manque",
-    // Les boutons au-dessus de la liste : « Tous », puis un bouton par chantier. Le
-    // nombre d’éléments suit chaque nom. `filtersLabel` est pour les lecteurs d’écran.
-    filtersLabel: "Afficher les éléments d’un chantier",
-    all: "Tous",
-    // Dans une partie de la liste, quand le chantier choisi n’y a aucun élément.
+    // Les pastilles de filtre au-dessus du tableau.
+    filters: {
+      // Le nom de la rangée de filtres, pour les lecteurs d’écran.
+      label: "Filtres",
+      // Les noms des deux menus. On peut cocher plusieurs chantiers à la fois.
+      workstream: "Chantier",
+      when: "Quand",
+      // Le premier choix d’un menu : il retire le filtre.
+      all: "Tous",
+      // Le nom d’un filtre avant sa valeur, sur la pastille : « Chantier : Tous ».
+      name: "{name}\u00a0:",
+    },
+    // Les titres des colonnes du tableau.
+    columns: {
+      item: "Élément",
+      workstream: "Chantier",
+      layer: "Couche",
+    },
+    // Dans un groupe du tableau, quand les chantiers choisis n’y ont aucun élément.
     empty: "Aucun élément à ce moment.",
-    // Les trois parties de la liste. `text` dit à quel point les éléments sont sûrs.
+    // Les trois groupes du tableau. `text` dit à quel point les éléments sont sûrs.
     times: {
       now: { name: "Maintenant", text: "En cours." },
       next: { name: "Ensuite", text: "Prévu." },

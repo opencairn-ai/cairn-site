@@ -493,15 +493,34 @@ window.CAIRN_COPY.en = {
   roadmap: {
     title: "The roadmap of the stack",
     lead: "What we build now, what comes next, and where the stack goes after that.",
-    // The email button under the list, next to the GitHub button.
+    // The section bar above the table: the heading, and the hint under it.
+    heading: "Follow the work on LaStack",
+    hint: "Select a layer to see it on the Stack page.",
+    // The name of the table, for screen readers.
+    listLabel: "Roadmap items",
+    // The email button under the table, next to the GitHub button.
     feedback: "Tell us what’s missing",
-    // The buttons above the list: "All", then one button for each workstream. The
-    // number of items shows after each name. `filtersLabel` is for screen readers.
-    filtersLabel: "Show the items of one workstream",
-    all: "All",
-    // Shows in a part of the list when the selected workstream has no items at that time.
+    // The filter pills above the table.
+    filters: {
+      // The name of the row of filters for screen readers.
+      label: "Filters",
+      // The names of the two menus. Several workstreams can be ticked at once.
+      workstream: "Workstream",
+      when: "When",
+      // The first choice of a menu: it removes the filter.
+      all: "All",
+      // The name of a filter before its value, on the filter pill: "Workstream: All".
+      name: "{name}:",
+    },
+    // The column titles of the table.
+    columns: {
+      item: "Item",
+      workstream: "Workstream",
+      layer: "Layer",
+    },
+    // Shows in a group of the table when the chosen workstreams have no items at that time.
     empty: "No items at this time.",
-    // The three parts of the list. `text` tells how sure the items are.
+    // The three groups of the table. `text` tells how sure the items are.
     times: {
       now: { name: "Now", text: "In progress." },
       next: { name: "Next", text: "Planned." },
