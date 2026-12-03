@@ -144,7 +144,7 @@ arrow is drawn only on a `data-table__row`.
 **Groups.** Rows in groups (the Roadmap: Now, Next, Later) are one `tbody` for
 each group, which starts with a group row: a `th scope="rowgroup"` across all the
 columns, on the band of the column titles, with the name of the group in the title
-ink and a short sentence in the caption grey. It stays under the column titles
+ink. It stays under the column titles
 while the rows scroll. A group with no rows keeps its group row and says so.
 
 ```html

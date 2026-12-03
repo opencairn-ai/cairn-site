@@ -520,11 +520,11 @@ window.CAIRN_COPY.en = {
     },
     // Shows in a group of the table when the chosen workstreams have no items at that time.
     empty: "No items at this time.",
-    // The three groups of the table. `text` tells how sure the items are.
+    // The three groups of the table, also the choices of the "When" filter.
     times: {
-      now: { name: "Now", text: "In progress." },
-      next: { name: "Next", text: "Planned." },
-      later: { name: "Later", text: "The direction. Not planned yet." },
+      now: { name: "Now" },
+      next: { name: "Next" },
+      later: { name: "Later" },
     },
     // The hint on the layer tag of an item. {layer} is the name of the layer.
     layerLink: "See {layer} on the Stack page",

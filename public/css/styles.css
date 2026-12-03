@@ -3547,7 +3547,7 @@ h1 {
   text-transform: none;
 }
 .roadmap-table thead th { z-index: 2; box-shadow: none; }
-.roadmap-group__name { margin-right: 8px; color: var(--color-title); font-size: 1rem; font-weight: 500; }
+.roadmap-group__name { color: var(--color-title); font-size: 1rem; font-weight: 500; }
 
 .roadmap-mark {
   display: inline-block;

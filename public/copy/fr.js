@@ -526,11 +526,11 @@ window.CAIRN_COPY.fr = {
     },
     // Dans un groupe du tableau, quand les chantiers choisis n’y ont aucun élément.
     empty: "Aucun élément à ce moment.",
-    // Les trois groupes du tableau. `text` dit à quel point les éléments sont sûrs.
+    // Les trois groupes du tableau, aussi les choix du filtre « Quand ».
     times: {
-      now: { name: "Maintenant", text: "En cours." },
-      next: { name: "Ensuite", text: "Prévu." },
-      later: { name: "Plus tard", text: "L’orientation. Pas encore prévu." },
+      now: { name: "Maintenant" },
+      next: { name: "Ensuite" },
+      later: { name: "Plus tard" },
     },
     // L’info-bulle du lien d’un élément vers sa couche. {layer} est le nom de la couche.
     layerLink: "Voir {layer} sur la page de la pile",

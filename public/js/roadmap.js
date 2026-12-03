@@ -9,7 +9,7 @@
  * workstreams.
  *
  * A group starts with its row: a square that tells how sure its items are (full
- * for now, empty for next, dashed for later), the time and its sentence. A row:
+ * for now, empty for next, dashed for later) and the time. A row:
  * the title and, right after it, its sentence (if the item has one), the workstream, and the
  * layer as a link to the stack page. The rows open nothing, so they have no
  * hover and no arrow (the arrow is for the rows of a table with a card).
@@ -95,7 +95,7 @@
     table.append(...groups);
   }
 
-  // The first row of a group: the square, the time and how sure its items are.
+  // The first row of a group: the square (how sure its items are) and the time.
   // A header of its rows for screen readers (scope rowgroup).
   function groupRow(when) {
     const mark = el("span", "roadmap-mark");
@@ -103,7 +103,6 @@
     const cell = el("th", null, [
       mark,
       el("span", "roadmap-group__name", text(`times.${when}.name`)),
-      el("span", "roadmap-group__text", text(`times.${when}.text`)),
     ]);
     cell.scope = "rowgroup";
     cell.colSpan = 3;
