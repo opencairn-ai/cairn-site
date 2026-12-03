@@ -547,7 +547,7 @@ window.CAIRN_COPY.fr = {
           { title: "Modèles multinœuds", text: "Servir plusieurs modèles sur plusieurs machines avec Docker.", layer: "controlPlane.deployment" },
         ],
         later: [
-          { title: "Modèles distribués", text: "Répartir un grand modèle sur plusieurs machines." },
+          { title: "Modèles distribués", text: "Répartir un grand modèle sur plusieurs machines.", layer: "modelAccess" },
           { title: "Kubernetes", text: "Déployer la pile sur une grappe Kubernetes." },
           { title: "Module Ansible", text: "Automatiser l’installation et les mises à jour avec Ansible." },
           { title: "Terraform", text: "Provisionner l’infrastructure de la pile sous forme de code." },
@@ -567,9 +567,8 @@ window.CAIRN_COPY.fr = {
           { title: "Registre de modèles", text: "Trouver et gérer les modèles que votre pile peut servir.", layer: "registry.modelRegistry" },
         ],
         later: [
-          { title: "Accès aux outils", text: "Donner aux agents un accès contrôlé aux outils." },
-          { title: "Garde-fous", text: "Vérifier les entrées et sorties des modèles selon vos politiques." },
-          { title: "Durcissement des conteneurs", text: "Limiter ce que chaque conteneur peut joindre." },
+          { title: "Outils des agents", text: "Permettre aux agents d’utiliser vos API et vos données, sous votre contrôle.", layer: "toolAccess" },
+          { title: "Garde-fous", text: "Vérifier les entrées et sorties des modèles selon vos politiques.", layer: "security" },
         ],
       },
       improvements: {
@@ -581,7 +580,9 @@ window.CAIRN_COPY.fr = {
         next: [
           { title: "Plus de recettes", text: "Servir plus de modèles sur plus de matériel.", layer: "modelAccess.modelServer" },
         ],
-        later: [],
+        later: [
+          { title: "Durcissement des conteneurs", text: "Limiter ce que chaque conteneur peut joindre." },
+        ],
       },
       contracts: {
         name: "Contrats",

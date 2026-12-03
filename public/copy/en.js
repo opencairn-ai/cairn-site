@@ -557,7 +557,7 @@ window.CAIRN_COPY.en = {
           { title: "Multi-node models", text: "Serve several models across several machines with Docker.", layer: "controlPlane.deployment" },
         ],
         later: [
-          { title: "Distributed models", text: "Split one large model across several machines." },
+          { title: "Distributed models", text: "Split one large model across several machines.", layer: "modelAccess" },
           { title: "Kubernetes", text: "Deploy the stack on a Kubernetes cluster." },
           { title: "Ansible module", text: "Automate the install and updates with Ansible." },
           { title: "Terraform", text: "Provision the stack’s infrastructure as code." },
@@ -577,9 +577,8 @@ window.CAIRN_COPY.en = {
           { title: "Model registry", text: "Find and manage the models your stack can serve.", layer: "registry.modelRegistry" },
         ],
         later: [
-          { title: "Tool access", text: "Give agents controlled access to tools." },
-          { title: "Guardrails", text: "Check model inputs and outputs against your policies." },
-          { title: "Container hardening", text: "Limit what each container can reach." },
+          { title: "Agent tools", text: "Let agents use your APIs and data, under your control.", layer: "toolAccess" },
+          { title: "Guardrails", text: "Check model inputs and outputs against your policies.", layer: "security" },
         ],
       },
       improvements: {
@@ -591,7 +590,9 @@ window.CAIRN_COPY.en = {
         next: [
           { title: "More recipes", text: "Serve more models on more hardware.", layer: "modelAccess.modelServer" },
         ],
-        later: [],
+        later: [
+          { title: "Container hardening", text: "Limit what each container can reach." },
+        ],
       },
       contracts: {
         name: "Contracts",
