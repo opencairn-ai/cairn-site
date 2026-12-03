@@ -95,12 +95,10 @@ window.CAIRN_COPY.en = {
       },
     ],
 
-    // What Cairn is, then the link to the stack page and the contact address.
+    // What Cairn is, then the link to the stack page.
     what: {
       title: "OpenCairn is an open source AI stack that your organization deploys and runs on infrastructure it controls",
       stack: "Explore the stack",
-      contact: "Drop us a line",
-      contactUrl: "mailto:bonjourhi@opencairn.ai",
     },
 
     // The carousel shows these four principles, one at a time, each with a picture.

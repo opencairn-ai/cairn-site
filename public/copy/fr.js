@@ -98,13 +98,11 @@ window.CAIRN_COPY.fr = {
       },
     ],
 
-    // Ce qu’est Cairn, puis le lien vers la page de la pile et l’adresse de contact.
+    // Ce qu’est Cairn, puis le lien vers la page de la pile.
     // Les mots entre traits de soulignement sont en italique.
     what: {
       title: "OpenCairn est une pile d’IA à code source ouvert que votre organisation déploie et exploite sur une infrastructure qu’elle contrôle",
       stack: "Explorez la stack",
-      contact: "Faites-nous signe",
-      contactUrl: "mailto:bonjourhi@opencairn.ai",
     },
 
     // Les quatre principes, un à la fois, chacun avec une image. Gardez quatre principes, dans cet ordre.

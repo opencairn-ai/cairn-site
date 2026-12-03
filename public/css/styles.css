@@ -741,12 +741,29 @@ h1 {
 .label .status-mark { display: inline-block; margin-left: 0.4em; vertical-align: 0.05em; }
 .comp .label .status-mark { display: none; }
 
-/* "Now" tag (Figma 48-4): under the name of a box the team works on now, in every
-   box and at every width, even when it makes the box taller. Pink with white text,
-   JetBrains Mono 12px Medium, 24px high, 6px padding, 3px corners. Its width follows
-   the word ("Now", "En cours") instead of the 140px of the Figma frame. */
-[data-now] > .label { align-items: center; gap: 4px; }
-.layer[data-now] > .label { align-items: flex-start; }
+/* "Now" tag (Figma 48-4): on the name's line of a box the team works on now, to
+   its right. On phones it goes under the name, even when the box gets taller.
+   Pink with white text, JetBrains Mono 12px Medium, 24px high, 6px padding, 3px
+   corners. Its width follows the word ("Now", "En cours") instead of the 140px of
+   the Figma frame. */
+[data-now] > .label {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+/* If a name ever gets narrower than its longest word, it is cut with a hyphen in
+   the page's language, not anywhere. */
+[data-now] > .label > .label__name { min-width: 0; hyphens: auto; }
+/* A layer name is one or two short words: never cut, the tag follows it. */
+.layer[data-now] > .label { justify-content: flex-start; }
+.layer[data-now] > .label > .label__name { min-width: auto; hyphens: manual; }
+
+@container arch (max-width: 640px) {
+  [data-now] > .label { flex-direction: column; gap: 4px; }
+  .layer[data-now] > .label { align-items: flex-start; }
+}
 
 .now-tag {
   flex: none;
@@ -844,8 +861,9 @@ h1 {
 }
 
 /* The column of the row names: wide enough for the longest name on one line
-   in English and in French ("Plan de contrôle", 8.7em). */
-.layer--row > .label { flex: 0 0 9.25em; }
+   in English and in French ("Plan de contrôle", 8.7em), and for "Sécurité" with
+   its "En cours" tag beside it (9.4em). */
+.layer--row > .label { flex: 0 0 9.5em; }
 .layer--row .comp { padding: calc(0.35em + 1px) calc(0.5em + 1px); }
 
 /* Local / Server line. The API point sits on the dashes and links both sides. */
@@ -1159,7 +1177,7 @@ h1 {
 
 /* Control Plane: its four boxes share one row only on a wide schema. Narrower, it
    has two boxes per row, so the long French names ("Déploiement et cycle de vie")
-   stay on one line above their "En cours" tag. Phones: one per row. */
+   stay on one line with their "En cours" tag. Phones: one per row. */
 @container arch (min-width: 641px) and (max-width: 1479px) {
   .layer--control .layer__items {
     display: grid;
@@ -1637,8 +1655,7 @@ h1 {
    "Explore the Stack" on Hello World, the buttons under a column of the Roadmap. */
 .what__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; }
 .what__links .btn,
-.roadmap__contribute,
-.what__pebble {
+.roadmap__contribute {
   gap: 8px;
   padding: 8px 14px;
   border-radius: 6px;
@@ -1648,15 +1665,7 @@ h1 {
 }
 .what__links .btn,
 .roadmap__contribute { border-width: 1px; border-color: var(--color-title); }
-.what__pebble {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid transparent;
-  color: var(--color-title);
-  text-decoration: none;
-}
 .what__links img { display: block; flex: none; width: 16px; height: 16px; }
-.what__pebble:hover { color: var(--color-link); }
 
 :root[data-theme="dark"] .what__links img { filter: brightness(0) invert(1); }
 
