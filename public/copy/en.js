@@ -548,6 +548,16 @@ window.CAIRN_COPY.en = {
     // An item can also be a title alone, between quotes: "Name of the item".
     // An empty pair of brackets means no items at that time.
     workstreams: {
+      contracts: {
+        name: "Contracts",
+        text: "The interface between two layers, and its tests.",
+        now: [],
+        next: [],
+        later: [
+          { title: "Base specifications and contracts", text: "Test your own components against the model access, security and observability specs." },
+          { title: "Model access contracts", text: "Swap a model server or gateway without reworking the rest." },
+        ],
+      },
       deploy: {
         name: "Deploy",
         text: "Install and operate the stack.",
@@ -595,15 +605,6 @@ window.CAIRN_COPY.en = {
         ],
         later: [
           { title: "Container hardening", text: "Limit what each container can reach." },
-        ],
-      },
-      contracts: {
-        name: "Contracts",
-        text: "The interface between two layers, and its tests. On hold until more proofs of concept.",
-        now: [],
-        next: [],
-        later: [
-          { title: "Model access contracts", text: "Swap a model server or gateway without reworking the rest." },
         ],
       },
     },

@@ -536,6 +536,16 @@ window.CAIRN_COPY.fr = {
     layerLink: "Voir {layer} sur la page de la pile",
     // Les chantiers et leurs éléments : voir le commentaire de en.js pour écrire un élément.
     workstreams: {
+      contracts: {
+        name: "Contrats",
+        text: "L’interface entre deux couches, et ses tests.",
+        now: [],
+        next: [],
+        later: [
+          { title: "Spécifications et contrats de base", text: "Tester vos propres composants selon les spécifications de l’accès aux modèles, de la sécurité et de l’observabilité." },
+          { title: "Contrats d’accès aux modèles", text: "Remplacer un serveur ou une passerelle de modèles sans retoucher le reste." },
+        ],
+      },
       deploy: {
         name: "Déploiement",
         text: "Installer et exploiter la pile.",
@@ -583,15 +593,6 @@ window.CAIRN_COPY.fr = {
         ],
         later: [
           { title: "Durcissement des conteneurs", text: "Limiter ce que chaque conteneur peut joindre." },
-        ],
-      },
-      contracts: {
-        name: "Contrats",
-        text: "L’interface entre deux couches, et ses tests. En attente de plus de preuves de concept.",
-        now: [],
-        next: [],
-        later: [
-          { title: "Contrats d’accès aux modèles", text: "Remplacer un serveur ou une passerelle de modèles sans retoucher le reste." },
         ],
       },
     },
