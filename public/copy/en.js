@@ -492,7 +492,9 @@ window.CAIRN_COPY.en = {
   // The Roadmap page: a list in three parts (Now, Next, Later), one line for each item.
   roadmap: {
     title: "The roadmap of the stack",
-    lead: "What we build now, what comes next, and where the stack goes after that.",
+    // The intro: the times of the roadmap, then how the stack is made (we select
+    // components, we do not build them).
+    lead: "What we work on now, what comes next, and where the stack goes after that. We don’t build the components: for each layer, we write a specification and an interface contract, test open source components against them, integrate the best fit, and publish both once the layer ships.",
     // The section bar above the table: the heading, and the hint under it.
     heading: "Follow the work on LaStack",
     hint: "Select a layer to see it on the Stack page.",
