@@ -8,8 +8,7 @@
  * group of rows (a tbody) for each time shown, the items in the order of the
  * workstreams.
  *
- * A group starts with its row: a square that tells how sure its items are (full
- * for now, empty for next, dashed for later) and the time. A row:
+ * A group starts with its row: the time. A row:
  * the title and, right after it, its sentence (if the item has one), the workstream, and the
  * layer as a link to the stack page. The rows open nothing, so they have no
  * hover and no arrow (the arrow is for the rows of a table with a card).
@@ -89,19 +88,16 @@
         cell.colSpan = 3;
         rows.push(el("tr", null, [cell]));
       }
-      return el("tbody", `roadmap-group roadmap-group--${when}`, [groupRow(when), ...rows]);
+      return el("tbody", "roadmap-group", [groupRow(when), ...rows]);
     });
     for (const old of table.querySelectorAll("tbody")) old.remove();
     table.append(...groups);
   }
 
-  // The first row of a group: the square (how sure its items are) and the time.
+  // The first row of a group: the time.
   // A header of its rows for screen readers (scope rowgroup).
   function groupRow(when) {
-    const mark = el("span", "roadmap-mark");
-    mark.setAttribute("aria-hidden", "true");
     const cell = el("th", null, [
-      mark,
       el("span", "roadmap-group__name", text(`times.${when}.name`)),
     ]);
     cell.scope = "rowgroup";

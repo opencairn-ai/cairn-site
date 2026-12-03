@@ -3491,11 +3491,7 @@ h1 {
    files.
 
    The rows open nothing (no card): they have no hover and no arrow. The one
-   piece of this page alone is the group row, and its square, which tells how
-   sure the items of the group are:
-   - Now (in progress): a full Pink square.
-   - Next (planned): an empty square in the title ink.
-   - Later (the direction): a dashed square in the caption grey.
+   piece of this page alone is the group row, with the time of the group.
    The layer of an item is a link to its box on the stack page.               */
 
 .roadmap { display: flex; flex-direction: column; gap: 12px; }
@@ -3528,8 +3524,8 @@ h1 {
 /* "Workstream · Layer" under the title shows only in the list form (see the end). */
 .roadmap-item__where { display: none; margin-top: 0.4em; }
 
-/* The group row: on the band of the column titles, the square, the time in the
-   title ink, then how sure its items are, in the caption grey. It stays under the
+/* The group row: on the band of the column titles, the time in the title ink.
+   It stays under the
    column titles while the rows scroll (their height: 8px above and below 12px
    text at 1.3). Its lines above and below it are the line of the panel; the
    column titles have none of their own, so a group row stuck under them never
@@ -3548,17 +3544,6 @@ h1 {
 }
 .roadmap-table thead th { z-index: 2; box-shadow: none; }
 .roadmap-group__name { color: var(--color-title); font-size: 1rem; font-weight: 500; }
-
-.roadmap-mark {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 10px;
-  border: 1.5px solid var(--color-title);
-  vertical-align: -1px;
-}
-.roadmap-group--now .roadmap-mark { border-color: var(--color-pink); background: var(--color-pink); }
-.roadmap-group--later .roadmap-mark { border-style: dashed; border-color: var(--color-text-muted); }
 
 /* The layer of an item: a link to its box on the stack page, with the solid
    underline and the color of every link, as in the card (see LINK SIGNS; dark:

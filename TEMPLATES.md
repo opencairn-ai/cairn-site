@@ -148,7 +148,7 @@ ink. It stays under the column titles
 while the rows scroll. A group with no rows keeps its group row and says so.
 
 ```html
-<tbody class="roadmap-group roadmap-group--now">
+<tbody class="roadmap-group">
   <tr class="roadmap-group__head"><th scope="rowgroup" colspan="3">…</th></tr>
   <tr class="roadmap-item">…</tr>
 </tbody>
