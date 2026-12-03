@@ -36,7 +36,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=282">
+<link rel="stylesheet" href="css/styles.css?v=288">
 </head>
 <body data-page="stack">
 <div class="page">
@@ -146,8 +146,8 @@
 
           <div class="layer layer--stack" data-copy="modelAccess">
             <div class="layer__items">
-              <div class="comp" data-copy="modelAccess.modelGateway" data-release="alpha"></div>
-              <div class="comp" data-copy="modelAccess.modelServer" data-release="alpha"></div>
+              <div class="comp" data-copy="modelAccess.modelGateway" data-release="alpha" data-now></div>
+              <div class="comp" data-copy="modelAccess.modelServer" data-release="alpha" data-now></div>
             </div>
           </div>
 
@@ -172,7 +172,7 @@
         <div class="cross">
           <p class="cross-label" data-text="diagram.crossLabel"></p>
 
-          <div class="layer layer--row layer--cross" data-copy="security">
+          <div class="layer layer--row layer--cross" data-copy="security" data-now>
             <div class="layer__items">
               <div class="comp" data-copy="security.iam" data-release="alpha"></div>
               <div class="comp" data-copy="security.guardrails"></div>
@@ -190,8 +190,8 @@
 
           <div class="layer layer--row layer--cross layer--control" data-copy="controlPlane">
             <div class="layer__items">
-              <div class="comp" data-copy="controlPlane.adminConsole"></div>
-              <div class="comp" data-copy="controlPlane.deployment" data-release="alpha"></div>
+              <div class="comp" data-copy="controlPlane.adminConsole" data-now></div>
+              <div class="comp" data-copy="controlPlane.deployment" data-release="alpha" data-now></div>
               <div class="comp" data-copy="controlPlane.policyTenancy"></div>
               <div class="comp" data-copy="controlPlane.magicModel" data-release="alpha"></div>
             </div>
@@ -227,9 +227,9 @@
 
 <noscript><p class="noscript">This page needs JavaScript to display the architecture. · Cette page nécessite JavaScript pour afficher l’architecture.</p></noscript>
 
-<script src="copy/en.js?v=117"></script>
-<script src="copy/fr.js?v=118"></script>
-<script src="js/app.js?v=91"></script>
+<script src="copy/en.js?v=118"></script>
+<script src="copy/fr.js?v=119"></script>
+<script src="js/app.js?v=92"></script>
 <script src="js/stack.js?v=11"></script>
 
 </body>

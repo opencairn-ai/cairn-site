@@ -188,6 +188,9 @@ window.CAIRN_COPY.en = {
     // The heading above the schema.
     heading: "The OpenCairn stack, layer by layer, component by component",
     hint: "Select any box to see what it does.",
+    // The tag after the name of a box the team works on now: the Roadmap's "Now"
+    // items. The boxes that get it carry data-now in stack.html.
+    now: "Now",
     // The sheet beside the schema: the facts under the description of the selected box.
     // The names of layers and components in these facts are links to their boxes.
     sheet: {

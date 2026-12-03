@@ -498,6 +498,8 @@
       // Screen readers get the status and the pop-up text inline, right after the name.
       const name = entry.status ? nameWithMark(entry.name, entry.status) : entry.name;
       const label = el("span", "label", [el("span", "label__name", name)]);
+      // The Roadmap's "Now" items: a tag after the name (data-now in stack.html).
+      if ("now" in node.dataset) label.append(el("span", "now-tag", t("diagram.now")));
       if (entry.detail) label.append(el("span", "label__detail", entry.detail));
       const status = entry.status ? `. ${t(`diagram.status.${entry.status}`)}` : "";
       label.append(el("span", "sr-only", `${status}. ${entry.tooltip}`));

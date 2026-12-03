@@ -189,6 +189,10 @@ window.CAIRN_COPY.fr = {
     // Le titre au-dessus du schéma.
     heading: "La stack OpenCairn, couche par couche, composant par composant",
     hint: "Sélectionnez une case pour voir son rôle.",
+    // L’étiquette après le nom d’une case sur laquelle l’équipe travaille maintenant :
+    // les éléments « Maintenant » de la feuille de route. Les cases qui l’ont portent
+    // data-now dans stack.html.
+    now: "En cours",
     // La fiche à côté du schéma : les faits sous la description de la case sélectionnée.
     // Les noms de couches et de composants dans ces faits sont des liens vers leurs cases.
     sheet: {
