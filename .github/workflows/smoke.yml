@@ -63,7 +63,7 @@ jobs:
               has "$HTML" 'Faites-nous signe' "FR contact"
               has "$HTML" 'Signalez une vulnérabilité' "FR security"
             else
-              has "$HTML" 'Drop us a pebble' "EN contact"
+              has "$HTML" 'Drop us a line' "EN contact"
               has "$HTML" 'Report a vulnerability' "EN security"
             fi
           done

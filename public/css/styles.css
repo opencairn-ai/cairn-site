@@ -387,8 +387,9 @@ a { color: inherit; }
 }
 
 /* The lockup already includes "Codename:". The light or dark file follows the theme.
-   Height is the old 1.5rem, 15% larger, then 5% smaller than that. */
-.codename img { display: block; width: auto; height: 1.63875rem; }
+   Height is the old 1.5rem, 15% larger, then 5% smaller than that, then 13% larger
+   for the OpenCairn lockup. It stays centred in the bar, 60px before the first tab. */
+.codename img { display: block; width: auto; height: 1.8517875rem; }
 .codename .logo--dark,
 :root[data-theme="dark"] .codename .logo--light { display: none; }
 :root[data-theme="dark"] .codename .logo--dark { display: block; }

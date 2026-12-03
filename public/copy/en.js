@@ -41,7 +41,7 @@ window.CAIRN_COPY.en = {
     download: "Download schema",
     downloadBusy: "Preparing schema…",
     downloadFailed: "Download failed. Try again.",
-    contact: "Drop us a pebble",
+    contact: "Drop us a line",
     contactUrl: "mailto:bonjourhi@opencairn.ai",
     github: "Contribute on GitHub",
     githubUrl: "https://github.com/opencairn-ai",
@@ -99,7 +99,7 @@ window.CAIRN_COPY.en = {
     what: {
       title: "Cairn is an open source AI stack that your organization deploys and runs on infrastructure it controls",
       stack: "Explore LaStack",
-      contact: "Drop us a pebble",
+      contact: "Drop us a line",
       contactUrl: "mailto:bonjourhi@opencairn.ai",
     },
 
@@ -584,7 +584,7 @@ window.CAIRN_COPY.en = {
     collaboration: "A research collaboration between {mozilla} and {mila}",
     a: "A",
     role: "Research collaboration",
-    contact: "Drop us a pebble",
+    contact: "Drop us a line",
     contactUrl: "mailto:bonjourhi@opencairn.ai",
     report: "Report a vulnerability",
     reportUrl: "mailto:security@opencairn.ai?subject=Vulnerability%20report",
