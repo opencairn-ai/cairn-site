@@ -29,7 +29,7 @@ window.CAIRN_COPY.en = {
     // The button that opens the menu on phones.
     menu: "Menu",
     hello: "Hello World",
-    stack: "LaStack",
+    stack: "The stack",
     recipes: "Model Recipes",
     roadmap: "Roadmap",
   },
@@ -97,8 +97,8 @@ window.CAIRN_COPY.en = {
 
     // What Cairn is, then the link to the stack page and the contact address.
     what: {
-      title: "Cairn is an open source AI stack that your organization deploys and runs on infrastructure it controls",
-      stack: "Explore LaStack",
+      title: "OpenCairn is an open source AI stack that your organization deploys and runs on infrastructure it controls",
+      stack: "Explore the stack",
       contact: "Drop us a line",
       contactUrl: "mailto:bonjourhi@opencairn.ai",
     },
@@ -131,7 +131,7 @@ window.CAIRN_COPY.en = {
 
     carousel: {
       // The heading of the list of the principles, and the name of the carousel for screen readers.
-      label: "Our approach to building Cairn",
+      label: "Our approach to building OpenCairn",
       pause: "Pause the carousel",
       play: "Play the carousel",
       // The name of a principle of the list for screen readers, for example "2 of 4: Replaceable by contract".
@@ -186,7 +186,7 @@ window.CAIRN_COPY.en = {
     // The line above the schema. A wide screen shows the selected box in the sheet
     // beside the schema; a narrow screen shows it in a pop-up.
     // The heading above the schema.
-    heading: "LaStack, layer by layer, component by component",
+    heading: "The OpenCairn stack, layer by layer, component by component",
     hint: "Select any box to see what it does.",
     // The sheet beside the schema: the facts under the description of the selected box.
     // The names of layers and components in these facts are links to their boxes.
@@ -505,7 +505,7 @@ window.CAIRN_COPY.en = {
       later: { name: "Later", text: "The direction. Not planned yet." },
     },
     // The hint on the layer tag of an item. {layer} is the name of the layer.
-    layerLink: "See {layer} on the Stack page",
+    layerLink: "See {layer} on the stack page",
     // The workstreams, with the items of each time between the square brackets.
     // An item is one line:
     //   { title: "Name of the item", text: "One sentence about it.", layer: "modelAccess" },
@@ -584,8 +584,6 @@ window.CAIRN_COPY.en = {
     collaboration: "A research collaboration between {mozilla} and {mila}",
     a: "A",
     role: "Research collaboration",
-    contact: "Drop us a line",
-    contactUrl: "mailto:bonjourhi@opencairn.ai",
     report: "Report a vulnerability",
     reportUrl: "mailto:security@opencairn.ai?subject=Vulnerability%20report",
     mozilla: { name: "Mozilla", url: "https://www.mozilla.org/en-US/" },

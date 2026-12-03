@@ -31,7 +31,7 @@ window.CAIRN_COPY.fr = {
     // Le bouton qui ouvre le menu sur téléphone.
     menu: "Menu",
     hello: "Hello World",
-    stack: "LaStack",
+    stack: "La stack",
     recipes: "Recettes de modèle",
     roadmap: "Feuille de route",
   },
@@ -101,8 +101,8 @@ window.CAIRN_COPY.fr = {
     // Ce qu’est Cairn, puis le lien vers la page de la pile et l’adresse de contact.
     // Les mots entre traits de soulignement sont en italique.
     what: {
-      title: "Cairn est une pile d’IA à code source ouvert que votre organisation déploie et exploite sur une infrastructure qu’elle contrôle",
-      stack: "Explorez LaStack",
+      title: "OpenCairn est une pile d’IA à code source ouvert que votre organisation déploie et exploite sur une infrastructure qu’elle contrôle",
+      stack: "Explorez la stack",
       contact: "Faites-nous signe",
       contactUrl: "mailto:bonjourhi@opencairn.ai",
     },
@@ -133,7 +133,7 @@ window.CAIRN_COPY.fr = {
 
     carousel: {
       // Le titre de la liste des principes, et le nom du carrousel pour les lecteurs d’écran.
-      label: "Notre approche pour bâtir Cairn",
+      label: "Notre approche pour bâtir OpenCairn",
       pause: "Mettre le carrousel en pause",
       play: "Lancer le carrousel",
       // Le nom d’un principe de la liste pour les lecteurs d’écran, par exemple « 2 sur 4 : Remplaçables par contrat ».
@@ -187,7 +187,7 @@ window.CAIRN_COPY.fr = {
     // La ligne au-dessus du schéma. Un grand écran montre la case sélectionnée dans la
     // fiche à côté du schéma ; un petit écran la montre dans une infobulle.
     // Le titre au-dessus du schéma.
-    heading: "LaStack, couche par couche, composant par composant",
+    heading: "La stack OpenCairn, couche par couche, composant par composant",
     hint: "Sélectionnez une case pour voir son rôle.",
     // La fiche à côté du schéma : les faits sous la description de la case sélectionnée.
     // Les noms de couches et de composants dans ces faits sont des liens vers leurs cases.
@@ -582,8 +582,6 @@ window.CAIRN_COPY.fr = {
     collaboration: "Une collaboration de recherche entre {mozilla} et {mila}",
     a: "Une",
     role: "collaboration de recherche",
-    contact: "Faites-nous signe",
-    contactUrl: "mailto:bonjourhi@opencairn.ai",
     report: "Signalez une vulnérabilité",
     reportUrl: "mailto:security@opencairn.ai?subject=Signalement%20de%20vuln%C3%A9rabilit%C3%A9",
     mozilla: { name: "Mozilla", url: "https://www.mozilla.org/fr/" },

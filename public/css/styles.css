@@ -591,7 +591,7 @@ a { color: inherit; }
 
 /* One button format for the whole site, in whole pixels: 14px medium text on a
    16px line, 16px icons, 8px x 14px padding, a 1px border and 6px corners, so
-   every button is 34px high. The header buttons, "Explore LaStack" and its
+   every button is 34px high. The header buttons, "Explore the Stack" and its
    contact link on Hello World, the card buttons of LaStack and Model Recipes, and
    the footer buttons use it. */
 .site-header .btn { gap: 8px; padding: 8px 14px; border-width: 1px; border-radius: 6px; font-size: 14px; line-height: 16px; }
@@ -1406,14 +1406,14 @@ h1 {
   white-space: nowrap;
 }
 
-/* Figma 37:114 / 28:12003 pin the buttons at 150px and 140px, with a 24px gap. The pins
-   are narrower than the copy: "Signalez vulnerabilite" needs 179px, "Report a
+/* One button now: the contact button left the footer (it stays in the header and on
+   Hello World). Figma 37:114 / 28:12003 pinned the report button at 150px. The pin is
+   narrower than the copy: "Signalez vulnerabilite" needs 179px, "Report a
    vulnerability" 181. In Figma the overflow is invisible because the border is the colour
    of the bar, but on the site it would cut the hover fill mid-word and leave the end of
    the label outside the link. min-width keeps the designed box for short labels and lets
    a long one grow. */
-.footer-actions .footer-btn:first-child { min-width: 150px; }
-.footer-actions .footer-btn:last-child { min-width: 140px; }
+.footer-actions .footer-btn { min-width: 150px; }
 
 .footer-btn:hover { background: rgb(255 255 255 / 0.08); }
 .footer-btn img { display: block; }
@@ -1505,7 +1505,7 @@ h1 {
 .hello {
   display: flex;
   flex-direction: column;
-  /* Cream above “Our approach to building Cairn” (hero to principles block). */
+  /* Cream above “Our approach to building OpenCairn” (hero to principles block). */
   gap: 35px;
   /* Cream above “Introducing”: tighter now that the title is larger. */
   padding: calc(30px - 0.35rem) 0 0;
@@ -1600,7 +1600,7 @@ h1 {
 }
 
 /* The secondary button: the button format, outlined in the title ink.
-   "Explore LaStack" on Hello World, the buttons under a column of the Roadmap. */
+   "Explore the Stack" on Hello World, the buttons under a column of the Roadmap. */
 .what__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; }
 .what__links .btn,
 .roadmap__contribute,
