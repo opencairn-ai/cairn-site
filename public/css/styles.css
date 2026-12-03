@@ -522,10 +522,6 @@ a { color: inherit; }
   z-index: 1;
 }
 
-/* Roadmap reads as a caption while its page opens. As a page to come, it takes
-   the disabled color below instead. */
-.site-nav a[data-page="roadmap"]:not([aria-current="page"]):not([aria-disabled="true"]) { color: var(--color-text-muted); }
-
 /* The tab of a page to come. */
 .site-nav a[aria-disabled="true"],
 .site-nav a[aria-disabled="true"]:hover { color: var(--color-tab-disabled); cursor: default; }

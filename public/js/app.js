@@ -18,7 +18,7 @@
   // as disabled and does not open the page; the page itself is reachable by its
   // address only (for the PM), with noindex. At release, remove the name here and
   // the noindex line in the page, and add the page to sitemap.xml.
-  const PAGES_TO_COME = ["roadmap"];
+  const PAGES_TO_COME = [];
 
   const lang = pickLanguage();
   const copy = ALL_COPY[lang] || ALL_COPY[DEFAULT_LANGUAGE];
