@@ -567,7 +567,8 @@ window.CAIRN_COPY.fr = {
           { title: "Registre de modèles", text: "Trouver et gérer les modèles que votre pile peut servir.", layer: "registry.modelRegistry" },
         ],
         later: [
-          { title: "Outils des agents", text: "Permettre aux agents d’utiliser vos API et vos données, sous votre contrôle.", layer: "toolAccess" },
+          { title: "Serveur d’outils", text: "Permettre aux agents d’appeler vos API, vos données et la recherche web.", layer: "toolAccess.toolServer" },
+          { title: "Passerelle d’outils", text: "Joindre tous les outils par un seul catalogue, et contrôler qui utilise chacun.", layer: "toolAccess.toolGateway" },
           { title: "Garde-fous", text: "Vérifier les entrées et sorties des modèles selon vos politiques.", layer: "security" },
         ],
       },

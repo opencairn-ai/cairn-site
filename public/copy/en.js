@@ -577,7 +577,8 @@ window.CAIRN_COPY.en = {
           { title: "Model registry", text: "Find and manage the models your stack can serve.", layer: "registry.modelRegistry" },
         ],
         later: [
-          { title: "Agent tools", text: "Let agents use your APIs and data, under your control.", layer: "toolAccess" },
+          { title: "Tool server", text: "Let agents call your APIs, your data and web search.", layer: "toolAccess.toolServer" },
+          { title: "Tool gateway", text: "Reach every tool through one catalog, and control who uses each.", layer: "toolAccess.toolGateway" },
           { title: "Guardrails", text: "Check model inputs and outputs against your policies.", layer: "security" },
         ],
       },
