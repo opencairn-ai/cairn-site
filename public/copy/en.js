@@ -548,15 +548,6 @@ window.CAIRN_COPY.en = {
     // An item can also be a title alone, between quotes: "Name of the item".
     // An empty pair of brackets means no items at that time.
     workstreams: {
-      contracts: {
-        name: "Contracts",
-        text: "The interface between two layers, and its tests.",
-        now: [],
-        next: [],
-        later: [
-          { title: "Base specifications and contracts", text: "Test your own components against the model access, security and observability specs." },
-        ],
-      },
       deploy: {
         name: "Deploy",
         text: "Install and operate the stack.",
@@ -565,13 +556,12 @@ window.CAIRN_COPY.en = {
         ],
         next: [
           { title: "Multi-node components", text: "Spread the stack’s components across several machines with Docker.", layer: "controlPlane.deployment" },
-          { title: "Multi-node models", text: "Serve several models across several machines with Docker.", layer: "controlPlane.deployment" },
+          { title: "Multi-node model serving", text: "Deploy several model servers across several machines with Docker.", layer: "controlPlane.deployment" },
         ],
         later: [
-          { title: "Distributed models", text: "Split one large model across several machines.", layer: "modelAccess" },
           { title: "Kubernetes", text: "Deploy the stack on a Kubernetes cluster." },
-          { title: "Ansible module", text: "Automate the install and updates with Ansible." },
-          { title: "Terraform", text: "Provision the stack’s infrastructure as code." },
+          { title: "Deployment tools", text: "Install, update and provision the stack with Ansible and Terraform." },
+          { title: "Distributed models", text: "Split one large model across several machines.", layer: "modelAccess" },
         ],
       },
       features: {
@@ -580,7 +570,7 @@ window.CAIRN_COPY.en = {
         now: [
           { title: "Model gateway", text: "Reach every model through one API, with keys and quotas.", layer: "modelAccess.modelGateway" },
           { title: "Starter recipes", text: "Serve a model on your hardware with a ready-made configuration.", layer: "modelAccess.modelServer" },
-          { title: "Access and network security", text: "Sign in with SSO, isolate container traffic, and serve over HTTPS.", layer: "security" },
+          { title: "Basic access and network security", text: "Sign in with SSO, isolate container traffic, and serve over HTTPS.", layer: "security" },
           { title: "Operator console", text: "Monitor and operate the stack from Grafana dashboards.", layer: "controlPlane.adminConsole" },
         ],
         next: [
@@ -602,9 +592,7 @@ window.CAIRN_COPY.en = {
         next: [
           { title: "More recipes", text: "Serve more models on more hardware.", layer: "modelAccess.modelServer" },
         ],
-        later: [
-          { title: "Container hardening", text: "Limit what each container can reach." },
-        ],
+        later: [],
       },
     },
   },

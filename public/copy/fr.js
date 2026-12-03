@@ -536,15 +536,6 @@ window.CAIRN_COPY.fr = {
     layerLink: "Voir {layer} sur la page de la pile",
     // Les chantiers et leurs éléments : voir le commentaire de en.js pour écrire un élément.
     workstreams: {
-      contracts: {
-        name: "Contrats",
-        text: "L’interface entre deux couches, et ses tests.",
-        now: [],
-        next: [],
-        later: [
-          { title: "Spécifications et contrats de base", text: "Tester vos propres composants selon les spécifications de l’accès aux modèles, de la sécurité et de l’observabilité." },
-        ],
-      },
       deploy: {
         name: "Déploiement",
         text: "Installer et exploiter la pile.",
@@ -553,13 +544,12 @@ window.CAIRN_COPY.fr = {
         ],
         next: [
           { title: "Composants multinœuds", text: "Répartir les composants de la pile sur plusieurs machines avec Docker.", layer: "controlPlane.deployment" },
-          { title: "Modèles multinœuds", text: "Servir plusieurs modèles sur plusieurs machines avec Docker.", layer: "controlPlane.deployment" },
+          { title: "Service de modèles multinœud", text: "Déployer plusieurs serveurs de modèles sur plusieurs machines avec Docker.", layer: "controlPlane.deployment" },
         ],
         later: [
-          { title: "Modèles distribués", text: "Répartir un grand modèle sur plusieurs machines.", layer: "modelAccess" },
           { title: "Kubernetes", text: "Déployer la pile sur une grappe Kubernetes." },
-          { title: "Module Ansible", text: "Automatiser l’installation et les mises à jour avec Ansible." },
-          { title: "Terraform", text: "Provisionner l’infrastructure de la pile sous forme de code." },
+          { title: "Outils de déploiement", text: "Installer, mettre à jour et provisionner la pile avec Ansible et Terraform." },
+          { title: "Modèles distribués", text: "Répartir un grand modèle sur plusieurs machines.", layer: "modelAccess" },
         ],
       },
       features: {
@@ -568,7 +558,7 @@ window.CAIRN_COPY.fr = {
         now: [
           { title: "Passerelle de modèles", text: "Joindre tous les modèles par une seule API, avec des clés et des quotas.", layer: "modelAccess.modelGateway" },
           { title: "Recettes de départ", text: "Servir un modèle sur votre matériel avec une configuration prête à l’emploi.", layer: "modelAccess.modelServer" },
-          { title: "Sécurité des accès et du réseau", text: "Se connecter par authentification unique, isoler le trafic des conteneurs et servir en HTTPS.", layer: "security" },
+          { title: "Sécurité de base des accès et du réseau", text: "Se connecter par authentification unique, isoler le trafic des conteneurs et servir en HTTPS.", layer: "security" },
           { title: "Console des opérateurs", text: "Surveiller et exploiter la pile depuis des tableaux de bord Grafana.", layer: "controlPlane.adminConsole" },
         ],
         next: [
@@ -590,9 +580,7 @@ window.CAIRN_COPY.fr = {
         next: [
           { title: "Plus de recettes", text: "Servir plus de modèles sur plus de matériel.", layer: "modelAccess.modelServer" },
         ],
-        later: [
-          { title: "Durcissement des conteneurs", text: "Limiter ce que chaque conteneur peut joindre." },
-        ],
+        later: [],
       },
     },
   },
