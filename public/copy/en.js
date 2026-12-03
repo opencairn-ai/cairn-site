@@ -555,7 +555,6 @@ window.CAIRN_COPY.en = {
         next: [],
         later: [
           { title: "Base specifications and contracts", text: "Test your own components against the model access, security and observability specs." },
-          { title: "Model access contracts", text: "Swap a model server or gateway without reworking the rest." },
         ],
       },
       deploy: {

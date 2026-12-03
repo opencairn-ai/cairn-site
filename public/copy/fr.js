@@ -543,7 +543,6 @@ window.CAIRN_COPY.fr = {
         next: [],
         later: [
           { title: "Spécifications et contrats de base", text: "Tester vos propres composants selon les spécifications de l’accès aux modèles, de la sécurité et de l’observabilité." },
-          { title: "Contrats d’accès aux modèles", text: "Remplacer un serveur ou une passerelle de modèles sans retoucher le reste." },
         ],
       },
       deploy: {
