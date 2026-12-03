@@ -501,6 +501,12 @@ window.CAIRN_COPY.fr = {
     lead: "Ce que nous construisons maintenant, ce qui vient ensuite, et où va la pile après.",
     // Le bouton d’e-mail sous la liste, à côté du bouton GitHub.
     feedback: "Dites-nous ce qui manque",
+    // Les boutons au-dessus de la liste : « Tous », puis un bouton par chantier. Le
+    // nombre d’éléments suit chaque nom. `filtersLabel` est pour les lecteurs d’écran.
+    filtersLabel: "Afficher les éléments d’un chantier",
+    all: "Tous",
+    // Dans une partie de la liste, quand le chantier choisi n’y a aucun élément.
+    empty: "Aucun élément à ce moment.",
     // Les trois parties de la liste. `text` dit à quel point les éléments sont sûrs.
     times: {
       now: { name: "Maintenant", text: "En cours." },
