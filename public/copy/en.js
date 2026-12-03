@@ -500,7 +500,7 @@ window.CAIRN_COPY.en = {
     hint: "Select a layer to see it on the Stack page.",
     // The name of the table, for screen readers.
     listLabel: "Roadmap items",
-    // The email button under the table, next to the GitHub button.
+    // The email button at the right of the filters, next to the GitHub button.
     feedback: "Tell us what’s missing",
     // The filter pills above the table.
     filters: {

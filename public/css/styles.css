@@ -1595,7 +1595,7 @@ h1 {
 }
 
 /* The secondary button: the button format, outlined in the title ink.
-   "Explore LaStack" on Hello World, the buttons under the Roadmap list. */
+   "Explore LaStack" on Hello World, the buttons in the Roadmap toolbar. */
 .what__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; }
 .what__links .btn,
 .roadmap__contribute,
@@ -3486,7 +3486,7 @@ h1 {
 
 /* --- Roadmap page ----------------------------------------------------------
    The page templates (TEMPLATES.md): the intro, the section bar, the toolbar with
-   two filter pills, then the data table, in three groups (Now, Next, Later), one
+   two filter pills and two buttons, then the data table, in three groups (Now, Next, Later), one
    row for each item. The script (js/roadmap.js) draws the rows from the copy
    files.
 
@@ -3567,13 +3567,16 @@ h1 {
   .roadmap-table tbody:first-of-type .roadmap-group__head th { box-shadow: inset 0 -1px 0 var(--panel-line); border-radius: calc(0.71rem - 1px) calc(0.71rem - 1px) 0 0; }
 }
 
-/* Under the table, two secondary buttons: Contribute on GitHub, and an email for feedback. */
-.roadmap-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+/* At the far right of the toolbar, two secondary buttons: Contribute on GitHub,
+   and an email for feedback. When the line is too short, they wrap under the
+   filters and stay at the right. */
+.roadmap .toolbar { flex-wrap: wrap; }
+.roadmap-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
 .roadmap__contribute svg { width: 16px; height: 16px; }
 
-/* Phones: the two buttons on their own lines, full width. */
+/* Phones: the two buttons under the filters, on their own lines, full width. */
 @media (max-width: 720px) {
-  .roadmap-actions { flex-direction: column; }
+  .roadmap-actions { flex-direction: column; width: 100%; }
   .roadmap-actions .roadmap__contribute { justify-content: center; width: 100%; }
 }
 

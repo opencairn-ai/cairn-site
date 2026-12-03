@@ -504,7 +504,7 @@ window.CAIRN_COPY.fr = {
     hint: "Sélectionnez une couche pour la voir sur la page de la pile.",
     // Le nom du tableau, pour les lecteurs d’écran.
     listLabel: "Les éléments de la feuille de route",
-    // Le bouton d’e-mail sous le tableau, à côté du bouton GitHub.
+    // Le bouton d’e-mail à droite des filtres, à côté du bouton GitHub.
     feedback: "Dites-nous ce qui manque",
     // Les pastilles de filtre au-dessus du tableau.
     filters: {
