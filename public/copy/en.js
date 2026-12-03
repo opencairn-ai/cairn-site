@@ -531,8 +531,15 @@ window.CAIRN_COPY.en = {
     // The workstreams, with the items of each time between the square brackets.
     // An item is one line:
     //   { title: "Name of the item", text: "One sentence about it.", layer: "modelAccess" },
-    // - `title` is the name of the item.
-    // - `text` shows after the title. Leave it out for a title alone.
+    // - `title` is the name of the item: a noun phrase of 2 to 4 words, in sentence
+    //   case ("Model gateway"). Tools and conditions go in `text`, not here.
+    // - `text` shows after the title. Leave it out for a title alone. Start it with
+    //   what the reader can do once the item ships, then the outcome, in about 10
+    //   words ending with a period: "Reach every model through one API, with keys
+    //   and quotas." Do not start with the work of the team (Add, Support, Implement),
+    //   and do not repeat the title.
+    // - An item is a capability, not a status or a decision: say that a workstream
+    //   is on hold in the `text` of the workstream.
     // - `layer` shows as a tag at the end of the line. A click on the tag opens that
     //   layer on the Stack page. Use a key from `stack` in this file: a layer
     //   ("modelAccess") or a component ("modelAccess.modelServer"). Leave it out for no tag.
@@ -543,61 +550,56 @@ window.CAIRN_COPY.en = {
         name: "Deploy",
         text: "Install and operate the stack.",
         now: [
-          { title: "Single-node deployment", text: "Installation instructions in the README, and setup scripts.", layer: "controlPlane.deployment" },
+          { title: "Single-node deployment", text: "Install the stack on one machine with the setup scripts.", layer: "controlPlane.deployment" },
         ],
         next: [
-          { title: "Components on several nodes, with Docker", layer: "controlPlane.deployment" },
-          { title: "Several models on several nodes, with Docker", layer: "controlPlane.deployment" },
+          { title: "Multi-node components", text: "Spread the stack’s components across several machines with Docker.", layer: "controlPlane.deployment" },
+          { title: "Multi-node models", text: "Serve several models across several machines with Docker.", layer: "controlPlane.deployment" },
         ],
         later: [
-          "One model on several nodes, after the release candidate",
-          "Kubernetes",
-          "Ansible module",
-          "Terraform",
+          { title: "Distributed models", text: "Split one large model across several machines." },
+          { title: "Kubernetes", text: "Deploy the stack on a Kubernetes cluster." },
+          { title: "Ansible module", text: "Automate the install and updates with Ansible." },
+          { title: "Terraform", text: "Provision the stack’s infrastructure as code." },
         ],
       },
       features: {
         name: "New features",
         text: "New layers and components.",
         now: [
-          { title: "Model gateway", text: "One API for all models, with keys and quotas.", layer: "modelAccess.modelGateway" },
-          { title: "Basic recipes", text: "The configuration to serve a model on your hardware.", layer: "modelAccess.modelServer" },
-          { title: "Security", text: "Single sign-on, network isolation between the containers, and SSL.", layer: "security" },
-          { title: "Grafana as the interface of operators", text: "Dashboards to monitor and operate the stack.", layer: "controlPlane.adminConsole" },
+          { title: "Model gateway", text: "Reach every model through one API, with keys and quotas.", layer: "modelAccess.modelGateway" },
+          { title: "Starter recipes", text: "Serve a model on your hardware with a ready-made configuration.", layer: "modelAccess.modelServer" },
+          { title: "Access and network security", text: "Sign in with SSO, isolate container traffic, and serve over HTTPS.", layer: "security" },
+          { title: "Operator console", text: "Monitor and operate the stack from Grafana dashboards.", layer: "controlPlane.adminConsole" },
         ],
         next: [
-          { title: "Agent tracing", layer: "observability.agentTracing" },
-          { title: "Model registry", layer: "registry.modelRegistry" },
+          { title: "Agent tracing", text: "Follow each agent request through the stack.", layer: "observability.agentTracing" },
+          { title: "Model registry", text: "Find and manage the models your stack can serve.", layer: "registry.modelRegistry" },
         ],
         later: [
-          "Tool access: tool server, then tool gateway, then tool registry. Or guardrails first",
-          "Better isolation of the containers",
+          { title: "Tool access", text: "Give agents controlled access to tools." },
+          { title: "Guardrails", text: "Check model inputs and outputs against your policies." },
+          { title: "Container hardening", text: "Limit what each container can reach." },
         ],
       },
       improvements: {
         name: "Improvements",
         text: "Better results from what exists.",
         now: [
-          { title: "Contribution guide", text: "How to contribute to the stack: CONTRIBUTING.md." },
+          { title: "Contribution guide", text: "Contribute to the stack by following CONTRIBUTING.md." },
         ],
         next: [
-          { title: "New recipes", layer: "modelAccess.modelServer" },
-          { title: "Bug fixes" },
+          { title: "More recipes", text: "Serve more models on more hardware.", layer: "modelAccess.modelServer" },
         ],
-        later: [
-          "Bug fixes",
-          "Documentation",
-        ],
+        later: [],
       },
       contracts: {
         name: "Contracts",
-        text: "The interface between two layers, and its tests.",
+        text: "The interface between two layers, and its tests. On hold until more proofs of concept.",
         now: [],
-        next: [
-          { title: "On hold until more proofs of concept" },
-        ],
+        next: [],
         later: [
-          "Model access contracts",
+          { title: "Model access contracts", text: "Swap a model server or gateway without reworking the rest." },
         ],
       },
     },
