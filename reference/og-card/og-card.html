@@ -1,19 +1,4 @@
 <!DOCTYPE html>
-<!--
-  Share card for opencairn.ai: the image link previews show (Open Graph, X, Slack…).
-  1200 × 630, rendered at twice that to public/assets/og-card.png.
-
-  To regenerate after editing, from the repository root:
-
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
-      --allow-file-access-from-files --hide-scrollbars --force-device-scale-factor=2 \
-      --window-size=1200,630 --screenshot=public/assets/og-card.png \
-      "file://$PWD/reference/og-card/og-card.html"
-
-  The text is English only: crawlers do not run the page's script, so every link,
-  ?lang=fr included, shows this card. The diagram on the right shows only the server-side
-  layers, without labels or components; at thumbnail size only its shape reads.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -25,17 +10,16 @@
     font-weight: 300 700;
   }
 
-  /* Design-system colors (dark ground, as the deck's cover slides). */
   :root {
-    --bg: #291435;                 /* Deep purple */
+    --bg: #291435;
     --title: #ffffff;
-    --body: #f2eae1;               /* Cream */
-    --caption: #a08f79;            /* Stone */
-    --pink: #fd70f5;               /* Magenta */
-    --technical: #63bcc1;          /* River */
-    --core: #dcbaf6;               /* Pale purple */
-    --box: #402c4c;                /* Layers: Marshmallow 13% over Deep purple */
-    --selected: #734c90;           /* Mid purple */
+    --body: #f2eae1;
+    --caption: #a08f79;
+    --pink: #fd70f5;
+    --technical: #63bcc1;
+    --core: #dcbaf6;
+    --box: #402c4c;
+    --selected: #734c90;
   }
 
   * { box-sizing: border-box; margin: 0; }
@@ -49,8 +33,6 @@
     font-family: "Space Grotesk", sans-serif;
   }
 
-  /* Two rows: the identity line across the top, then the text and the stack side
-     by side, so the stack starts level with the eyebrow and ends with the credits. */
   .card {
     display: grid;
     grid-template-columns: 520px 1fr;
@@ -62,7 +44,6 @@
 
   .codename { grid-column: 1 / -1; }
 
-  /* Left: eyebrow, title, credits. */
   .text { display: flex; flex-direction: column; }
 
   .codename {
@@ -101,9 +82,6 @@
 
   .credit span { display: block; color: var(--caption); }
 
-  /* Right: the server side of the architecture as plain shapes, without labels or
-     components; at thumbnail size only the shape reads. One layer is selected, as on
-     the page. */
   .stack {
     display: grid;
     grid-template-columns: 3.4fr repeat(3, 1fr);

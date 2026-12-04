@@ -13,22 +13,17 @@
  *     soulignement_ pour les mettre en italique.
  *   - {mozilla} et {mila}, dans la ligne du pied de page, indiquent l’emplacement des deux liens.
  *   - Pour prévisualiser, ouvrez public/index.html?lang=fr dans un navigateur, ou lancez `npx wrangler dev`.
- *
- * Les textes anglais se trouvent dans en.js et suivent exactement la même structure.
  */
 window.CAIRN_COPY = window.CAIRN_COPY || {};
 window.CAIRN_COPY.fr = {
   meta: {
     title: "Cairn : l’architecture de la pile d’IA souveraine à code source ouvert",
-    // Browser tab title of the pages without their own title: {page} is the name of the tab.
     pageTitle: "Cairn : {page}",
     description: "Une architecture ouverte pour exécuter des modèles et des agents d’IA sur une infrastructure que votre organisation contrôle. Les composants respectent des contrats d’interface clairs, si bien que vous ne dépendez d’aucun projet ni d’aucun fournisseur. Une collaboration de recherche Mozilla × Mila.",
   },
 
-  // The tabs under the header, in order. Each one is a page.
   nav: {
     label: "Pages",
-    // Le bouton qui ouvre le menu sur téléphone.
     menu: "Menu",
     hello: "Hello World",
     stack: "LaStack",
@@ -68,21 +63,14 @@ window.CAIRN_COPY.fr = {
     ],
   },
 
-  // La page Hello World, pour les gestionnaires et les décideurs.
-  // Le titre affiché est `hello.title`. `intro.title` reste tel quel : le schéma téléchargé l’utilise.
   hello: {
-    // Le titre. Toute la seconde ligne (« à code source ouvert ») est en Default Lingo :
-    // `before` et `after` sont vides et `mark` porte la ligne entière.
-    // js/hello.js place les alternates lettre par lettre, comme dans le frame Figma.
     title: {
       line: "Découvrez la pile d’IA souveraine",
       before: "",
       mark: "à code source ouvert",
       after: "",
     },
-    // Sous le titre : la raison d’être de Cairn. La phrase entre astérisques est en rose.
     lead: "Les modèles ne sont pas le problème. Les déployer et les exploiter, si.",
-    // Les trois points, en colonnes à côté du texte.
     points: [
       {
         title: "Vos données et vos politiques restent sur votre infrastructure",
@@ -98,8 +86,6 @@ window.CAIRN_COPY.fr = {
       },
     ],
 
-    // Ce qu’est Cairn, puis le lien vers la page de la pile et l’adresse de contact.
-    // Les mots entre traits de soulignement sont en italique.
     what: {
       title: "Cairn est une pile d’IA à code source ouvert que votre organisation déploie et exploite sur une infrastructure qu’elle contrôle",
       stack: "Explorez LaStack",
@@ -107,7 +93,6 @@ window.CAIRN_COPY.fr = {
       contactUrl: "mailto:bonjourhi@opencairn.ai",
     },
 
-    // Les quatre principes, un à la fois, chacun avec une image. Gardez quatre principes, dans cet ordre.
     principles: [
       {
         tag: "Transparence",
@@ -132,17 +117,13 @@ window.CAIRN_COPY.fr = {
     ],
 
     carousel: {
-      // Le titre de la liste des principes, et le nom du carrousel pour les lecteurs d’écran.
       label: "Notre approche pour bâtir Cairn",
       pause: "Mettre le carrousel en pause",
       play: "Lancer le carrousel",
-      // Le nom d’un principe de la liste pour les lecteurs d’écran, par exemple « 2 sur 4 : Remplaçables par contrat ».
       position: "{index} sur {count} : {name}",
     },
 
-    // Les textes des quatre images. Les noms des couches et des composants viennent de `stack`.
     pictures: {
-      // Image 1 : trois composants et les résultats de leurs tests.
       tests: {
         components: "Composants à code source ouvert",
         tests: "Tests",
@@ -151,13 +132,11 @@ window.CAIRN_COPY.fr = {
         componentC: "Composant C",
         selected: "Sélectionné",
       },
-      // Image 2 : une passerelle et un serveur de modèles, chacun avec deux choix.
       contract: {
         interface: "Contrat",
         contractWord: "d’interface",
         passed: "Tests de contrat réussis",
       },
-      // Image 3 : les outils des équipes, Cairn, puis les ressources de calcul.
       tools: {
         chat: "Assistant de conversation",
         coding: "Agent de programmation",
@@ -171,7 +150,6 @@ window.CAIRN_COPY.fr = {
         remoteDetail: "Nuage, API hébergées",
         compute: "Calcul pour les modèles d’IA",
       },
-      // Image 4 : ce que signifient les trois signes de l’image.
       skeleton: {
         component: "Composant à code source ouvert",
         code: "Code de liaison",
@@ -181,40 +159,24 @@ window.CAIRN_COPY.fr = {
   },
 
   diagram: {
-    // Le titre de la page de la pile.
     title: "Une architecture de référence pour l’IA auto-hébergée",
     label: "Architecture de la pile d’inférence d’IA à code source ouvert",
-    // La ligne au-dessus du schéma. Un grand écran montre la case sélectionnée dans la
-    // fiche à côté du schéma ; un petit écran la montre dans une infobulle.
-    // Le titre au-dessus du schéma.
     heading: "LaStack, couche par couche, composant par composant",
     hint: "Sélectionnez une case pour voir son rôle.",
-    // La fiche à côté du schéma : les faits sous la description de la case sélectionnée.
-    // Les noms de couches et de composants dans ces faits sont des liens vers leurs cases.
     sheet: {
       components: "Composants",
       layer: "Fait partie de la couche",
-      // Un seul autre composant : au singulier, sans nombre. Deux ou plus : au pluriel,
-      // et le script ajoute le nombre, « Autres composants de cette couche (2) ».
       alsoInLayerOne: "Autre composant de cette couche",
       alsoInLayer: "Autres composants de cette couche",
       appliesTo: "S’applique à",
       allLayers: "Toutes les couches",
-      // Le bouton au-dessus de la fiche, avec une flèche. La fiche est masquée au départ :
-      // le schéma prend toute la largeur. Un clic sur une case ouvre la fiche ; Échap la ferme.
       title: "Fiche explicative",
-      // Le nom du × en haut à droite de la fiche, pour les lecteurs d’écran et au survol.
       close: "Fermer la fiche",
     },
-    // The name of the group of cross-cutting layers (Security, Observability, Control Plane).
     crossLabel: "S’applique à toutes les couches",
-    // Marque les composants et les couches de la version alpha, sur les cases, dans la
-    // légende et dans les infobulles. Une couche reçoit la marque quand un de ses
-    // composants l’a.
     status: {
       alpha: "Version alpha",
     },
-    // Petite étiquette affichée en haut de chaque infobulle.
     kinds: {
       boundary: "Frontière",
       layer: "Couche",
@@ -224,10 +186,6 @@ window.CAIRN_COPY.fr = {
     },
   },
 
-  // Le schéma d’architecture, dans l’ordre de lecture : de haut en bas, de gauche à droite.
-  //   name :    le libellé affiché dans la case
-  //   detail :  une petite ligne facultative sous le libellé (aucune n’est utilisée)
-  //   tooltip : la courte description qui s’affiche au survol, au toucher ou au clavier
   stack: {
     local: {
       name: "Côté client",
@@ -376,60 +334,41 @@ window.CAIRN_COPY.fr = {
     },
   },
 
-  // La page des recettes. Les recettes viennent du dépôt de la pile
-  // (js/recipes-data.js) ; seuls les mots autour d’elles sont ici.
-  //   {hardware} et {server} sont des noms tirés de la recette, par exemple « GB10 » et « vLLM ».
-  //   {count} est un nombre tiré de la recette, écrit dans le format de la langue.
+  // {hardware} et {server} sont des noms tirés de la recette, par exemple « GB10 » et « vLLM ».
+  // {count} est un nombre tiré de la recette, écrit dans le format de la langue.
   recipes: {
-    // Le titre de la page, une ligne sur ce qu’est une recette, puis une ligne sur la
-    // limite actuelle des recettes.
     title: "Recettes de référence pour les modèles locaux",
     lead: "Une recette contient la configuration pour servir un modèle. Elle utilise un serveur de modèles et s’exécute sur un type de matériel.",
     limit: "Pour l’instant, les recettes visent seulement les installations sur un seul nœud.",
-    // L’indication au-dessus des filtres.
-    // Le titre au-dessus du tableau, dans la barre avec la consigne et le bouton de la fiche.
     heading: "Trouvez une recette pour votre matériel",
     hint: "Sélectionnez une recette pour voir ses fichiers.",
-    // Le nom de la liste, pour les lecteurs d’écran.
     listLabel: "Recettes",
     filters: {
-      // Le nom de la rangée de filtres, pour les lecteurs d’écran.
       label: "Filtres",
-      // Le nom du menu. Le menu affiche son nom jusqu’à ce qu’un choix soit fait.
       hardware: "Matériel",
       useCase: "Cas d’utilisation",
-      // Le premier choix du menu : il retire le filtre.
       all: "Tous",
-      // Le nom d’un filtre avant sa valeur, sur la pastille du filtre : « Matériel : Tous ».
       name: "{name}\u00a0:",
-      // Le champ de recherche : son nom pour les lecteurs d’écran, et le texte qu’il affiche quand il est vide.
       model: "Modèle",
       modelPlaceholder: "Nom du modèle",
     },
-    // Les en-têtes des colonnes du tableau. La fiche utilise les mêmes noms pour ses faits.
     columns: {
       model: "Modèle",
       hardware: "Matériel",
       server: "Serveur de modèles",
       context: "Contexte",
-      // Dans le tableau, quand la recette ne fixe pas de longueur de contexte.
       contextDefault: "Défaut",
       tools: "Appel d’outils",
       reasoning: "Raisonnement",
       useCase: "Cas d’utilisation",
     },
-    // Les titres courts de l’en-tête du tableau, pour que chacun tienne sur une
-    // ligne. Les noms complets ci-dessus restent pour les lecteurs d’écran, le texte
-    // au survol et la fiche.
     columnsShort: {
       server: "Serveur",
       tools: "Outils",
       reasoning: "Raison.",
       useCase: "Usage",
     },
-    // Les faits de la recette sélectionnée, dans la fiche. {count} est un nombre de jetons.
     facts: {
-      // Sous « Serveur de modèles » dans la fiche : le nom court suffit.
       image: "Image du serveur",
       context: "{count} jetons",
       contextDefault: "Valeur par défaut du serveur de modèles",
@@ -438,22 +377,16 @@ window.CAIRN_COPY.fr = {
       yes: "Oui",
       no: "Non",
     },
-    // Le serveur de modèles et le matériel d’une recette, par exemple « vLLM sur GB10 ».
     where: "{server} sur {hardware}",
     empty: "Aucune recette ne correspond à ces filtres. Retirez un filtre pour voir plus de recettes.",
     noSelection: "Sélectionnez une recette pour voir sa configuration.",
-    // Les cas d’utilisation auxquels une recette convient le mieux : les mots du tableau,
-    // et les choix du menu « Cas d’utilisation ». Les règles sont dans tools/use-cases.mjs.
     useCases: {
       chat: "Conversation",
       coding: "Programmation",
       documents: "Documents",
-      // Sous les cas d’utilisation, dans la fiche : « … de Hugging Face et
-      // Artificial Analysis. » Les liens suivent ce texte.
       credit: "Les cas d’utilisation s’appuient sur des données d’évaluation de",
       creditAnd: "et",
     },
-    // L’infobulle d’un en-tête de colonne ou d’un cas d’utilisation : son type, son nom, puis sa description.
     tips: {
       kinds: {
         useCase: "Cas d’utilisation",
@@ -471,21 +404,15 @@ window.CAIRN_COPY.fr = {
       },
     },
     sheet: {
-      // Le nom de la fiche, pour les lecteurs d’écran.
       label: "Recette sélectionnée",
-      // Le bouton au-dessus de la fiche, avec une flèche, comme sur la page de la pile.
-      // La fiche est ouverte au départ ; le bouton la ferme et le tableau prend toute la largeur.
       title: "Fiche de configuration",
-      // La petite étiquette au-dessus du nom du modèle, comme « Composant » sur la page de la pile.
       kind: "Recette",
-      // Le nom du × en haut à droite de la fiche.
       close: "Fermer la fiche",
       files: "Fichiers de la recette",
       copy: "Copier",
       copied: "Copié",
       copyFailed: "Échec de la copie",
       modelCard: "Fiche du modèle",
-      // Les textes suivants ne s’affichent que lorsque le dépôt de la pile est public (STACK_IS_PUBLIC dans js/recipes.js).
       github: "Ouvrir la recette sur GitHub",
       use: {
         title: "Utiliser cette recette",
@@ -495,85 +422,78 @@ window.CAIRN_COPY.fr = {
     },
   },
 
-  // La page Feuille de route : un tableau. Chaque rangée est un chantier, chaque colonne un moment.
   roadmap: {
     title: "La feuille de route de la pile",
-    lead: "Ce que nous construisons maintenant, ce qui vient ensuite, et où va la pile après.",
-    // Le bouton d’e-mail sous la colonne choisie.
+    lead: "Ce sur quoi nous travaillons maintenant, ce qui vient ensuite, et où va la pile après.",
+    heading: "Suivez le travail sur LaStack",
+    hint: "Sélectionnez une couche pour la voir sur la page de la pile.",
+    listLabel: "Les éléments de la feuille de route",
     feedback: "Dites-nous ce qui manque",
-    // Pour les lecteurs d’écran : le nom du tableau, puis le nom de sa première colonne.
-    label: "Feuille de route de la pile, par chantier",
-    workstreamsLabel: "Chantiers",
-    // Les trois moments. `text` dit à quel point les éléments sont sûrs.
-    columns: {
-      now: { name: "Maintenant", text: "En cours." },
-      next: { name: "Ensuite", text: "Prévu." },
-      later: { name: "Plus tard", text: "L’orientation. Pas encore prévu." },
+    filters: {
+      label: "Filtres",
+      workstream: "Chantier",
+      when: "Quand",
+      all: "Tous",
+      name: "{name}\u00a0:",
     },
-    // L’info-bulle du lien d’un élément vers sa couche. {layer} est le nom de la couche.
+    columns: {
+      item: "Élément",
+      workstream: "Chantier",
+      layer: "Couche",
+    },
+    empty: "Aucun élément à ce moment.",
+    times: {
+      now: { name: "Maintenant" },
+      next: { name: "Ensuite" },
+      later: { name: "Plus tard" },
+    },
     layerLink: "Voir {layer} sur la page de la pile",
-    // Les chantiers et leurs éléments : voir le commentaire de en.js pour écrire un élément.
     workstreams: {
       deploy: {
         name: "Déploiement",
         text: "Installer et exploiter la pile.",
         now: [
-          { title: "Déploiement sur un seul nœud", text: "Les instructions d’installation dans le README, et les scripts de configuration.", layer: "controlPlane.deployment" },
+          { title: "Déploiement sur un seul nœud", text: "Installer la pile sur une machine avec les scripts de configuration.", layer: "controlPlane.deployment" },
         ],
         next: [
-          { title: "Les composants sur plusieurs nœuds, avec Docker", layer: "controlPlane.deployment" },
-          { title: "Plusieurs modèles sur plusieurs nœuds, avec Docker", layer: "controlPlane.deployment" },
+          { title: "Composants multinœuds", text: "Répartir les composants de la pile sur plusieurs machines avec Docker.", layer: "controlPlane.deployment" },
+          { title: "Service de modèles multinœud", text: "Déployer plusieurs serveurs de modèles sur plusieurs machines avec Docker.", layer: "controlPlane.deployment" },
         ],
         later: [
-          "Un modèle sur plusieurs nœuds, après la version candidate",
-          "Kubernetes",
-          "Module Ansible",
-          "Terraform",
+          { title: "Kubernetes", text: "Déployer la pile sur une grappe Kubernetes." },
+          { title: "Outils de déploiement", text: "Installer, mettre à jour et provisionner la pile avec Ansible et Terraform." },
+          { title: "Modèles distribués", text: "Répartir un grand modèle sur plusieurs machines.", layer: "modelAccess" },
         ],
       },
       features: {
         name: "Nouvelles fonctionnalités",
         text: "Nouvelles couches et nouveaux composants.",
         now: [
-          { title: "Passerelle de modèles", text: "Une seule API pour tous les modèles, avec des clés et des quotas.", layer: "modelAccess.modelGateway" },
-          { title: "Recettes de base", text: "La configuration pour servir un modèle sur votre matériel.", layer: "modelAccess.modelServer" },
-          { title: "Sécurité", text: "Authentification unique, isolation réseau des conteneurs, et SSL.", layer: "security" },
-          { title: "Grafana comme interface des opérateurs", text: "Des tableaux de bord pour surveiller et exploiter la pile.", layer: "controlPlane.adminConsole" },
+          { title: "Passerelle de modèles", text: "Joindre tous les modèles par une seule API, avec des clés et des quotas.", layer: "modelAccess.modelGateway" },
+          { title: "Recettes de départ", text: "Servir un modèle sur votre matériel avec une configuration prête à l’emploi.", layer: "modelAccess.modelServer" },
+          { title: "Sécurité de base des accès et du réseau", text: "Se connecter par authentification unique, isoler le trafic des conteneurs et servir en HTTPS.", layer: "security" },
+          { title: "Console des opérateurs", text: "Surveiller et exploiter la pile depuis des tableaux de bord Grafana.", layer: "controlPlane.adminConsole" },
         ],
         next: [
-          { title: "Traçage des agents", layer: "observability.agentTracing" },
-          { title: "Registre de modèles", layer: "registry.modelRegistry" },
+          { title: "Traçage des agents", text: "Suivre chaque requête d’agent à travers la pile.", layer: "observability.agentTracing" },
+          { title: "Registre de modèles", text: "Trouver et gérer les modèles que votre pile peut servir.", layer: "registry.modelRegistry" },
         ],
         later: [
-          "Accès aux outils : serveur d’outils, puis passerelle d’outils, puis registre d’outils. Ou les garde-fous d’abord",
-          "Meilleure isolation des conteneurs",
+          { title: "Serveur d’outils", text: "Permettre aux agents d’appeler vos API, vos données et la recherche web.", layer: "toolAccess.toolServer" },
+          { title: "Passerelle d’outils", text: "Joindre tous les outils par un seul catalogue, et contrôler qui utilise chacun.", layer: "toolAccess.toolGateway" },
+          { title: "Garde-fous", text: "Vérifier les entrées et sorties des modèles selon vos politiques.", layer: "security" },
         ],
       },
       improvements: {
         name: "Améliorations",
         text: "De meilleurs résultats avec ce qui existe.",
         now: [
-          { title: "Guide de contribution", text: "Comment contribuer à la pile : CONTRIBUTING.md." },
+          { title: "Guide de contribution", text: "Contribuer à la pile en suivant CONTRIBUTING.md." },
         ],
         next: [
-          { title: "Nouvelles recettes", layer: "modelAccess.modelServer" },
-          { title: "Corrections de bogues" },
+          { title: "Plus de recettes", text: "Servir plus de modèles sur plus de matériel.", layer: "modelAccess.modelServer" },
         ],
-        later: [
-          "Corrections de bogues",
-          "Documentation",
-        ],
-      },
-      contracts: {
-        name: "Contrats",
-        text: "L’interface entre deux couches, et ses tests.",
-        now: [],
-        next: [
-          { title: "En attente de plus de preuves de concept" },
-        ],
-        later: [
-          "Contrats d’accès aux modèles",
-        ],
+        later: [],
       },
     },
   },
@@ -590,7 +510,6 @@ window.CAIRN_COPY.fr = {
     mila: { name: "Mila", url: "https://mila.quebec/fr" },
   },
 
-  // L’image PNG de l’architecture à télécharger.
   image: {
     fileName: "cairn-architecture-pile-inference",
     site: "opencairn.ai",

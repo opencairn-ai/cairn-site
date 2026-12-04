@@ -1,21 +1,7 @@
-/*
- * The Recipes page: a table of the model server recipes with filters, and a
- * sheet that shows the facts and the files of the selected recipe.
- *
- * The recipes come from js/recipes-data.js, which tools/gen-recipes.mjs writes
- * from the stack repository. This script holds no recipe content: a new recipe
- * shows here when the data file is generated again. The words around the
- * recipes are under `recipes` in the copy files.
- */
 (() => {
   "use strict";
 
-  // The public announcement comes before the stack is available. Until the stack
-  // repository is public, the sheet does not tell the visitor how to install a
-  // recipe and does not link to the repository. Set to true when it is public.
   const STACK_IS_PUBLIC = false;
-  // The search on the model name, after the two filter menus. Hidden for now: set
-  // to true to show it again (its code and copy stay in place).
   const SHOW_MODEL_SEARCH = false;
 
   const app = window.CAIRN_APP;
@@ -32,17 +18,13 @@
   const RECIPES = data.recipes;
   const byId = new Map(RECIPES.map((recipe) => [recipe.id, recipe]));
 
-  // The hardware types, in the order of the repository.
   const HARDWARE = unique(RECIPES.map((r) => r.hardware)).map((id) => ({ id, label: RECIPES.find((r) => r.hardware === id).hardwareLabel }));
 
-  // A "<vendor>-any" folder holds the generic recipes of a vendor. They also run
-  // on each specific hardware type of that vendor (for example nvidia-any on nvidia-gb10).
   const genericFor = (hardware) => {
     const generic = `${hardware.split("-")[0]}-any`;
     return generic !== hardware && HARDWARE.some((h) => h.id === generic) ? generic : null;
   };
 
-  // The address can name a recipe: recipes.html#<hardware>/<model>/<publisher>/<server>.
   const fromAddress = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     return byId.has(id) ? id : null;
@@ -51,28 +33,19 @@
   const state = {
     selected: fromAddress() || data.defaultId,
     hardware: "",
-    // The use cases ticked in the menu: several at once; none means all.
     useCases: [],
     query: "",
     file: "model-server-config.yaml",
   };
 
-  // The copy of this page. Each text is looked up one time, so a text that is
-  // missing from the French file logs one warning, not one for each render.
   const texts = new Map();
   function text(key, values = {}) {
     if (!texts.has(key)) texts.set(key, app.t(`recipes.${key}`));
     return texts.get(key).replace(/\{(\w+)\}/g, (match, name) => (name in values ? values[name] : match));
   }
 
-  // The use cases that one recipe or more has, in the order of the data.
-  // The generator gives them to each recipe (tools/use-cases.mjs).
   const USE_CASES = unique(RECIPES.flatMap((r) => r.useCases || [])).map((id) => ({ id, label: text(`useCases.${id}`) }));
 
-  // The button above the sheet, as on the stack page: its label stays the same and
-  // its arrow turns. The sheet is open at first. Closed, the table takes the full
-  // width (wide screens only: a narrow screen always shows the sheet under the
-  // table, and hides the button). A click on a recipe opens the sheet again.
   const sheetToggle = document.getElementById("recipe-sheet-toggle");
   function setSheetShown(show) {
     document.documentElement.classList.toggle("recipe-sheet-hidden", !show);
@@ -83,20 +56,14 @@
   }
   const sheetShown = () => !document.documentElement.classList.contains("recipe-sheet-hidden");
 
-  // The description card (js/app.js, setUpCard), as on the stack page. On a wide
-  // screen its × and Escape close it, and the focus goes back to the card button.
-  // A narrow screen keeps the card under the table: there the × is hidden (CSS).
   const sheetContent = app.setUpCard(sheet, {
     closeLabel: text("sheet.close"),
     onClose: () => { setSheetShown(false); if (sheetToggle) sheetToggle.focus(); },
   });
   document.addEventListener("keydown", (event) => {
-    // A menu that handles Escape first keeps it (it prevents the default), and so
-    // does an open pop-up (an ⓘ): that Escape only closes the pop-up.
     if (event.key !== "Escape" || event.defaultPrevented) return;
     if (document.querySelector("#tip.is-visible")) return;
     if (!app.sheetQuery.matches || !sheetShown()) return;
-    // The focus was in the card: it goes back to the card button, as with the ×.
     const focusWasInCard = sheet.contains(document.activeElement);
     setSheetShown(false);
     if (focusWasInCard && sheetToggle) sheetToggle.focus();
@@ -104,7 +71,6 @@
 
   window.addEventListener("hashchange", () => {
     const id = fromAddress();
-    // Back and Forward select a recipe as a click does: they open the sheet again.
     if (id && id !== state.selected) { state.selected = id; setSheetShown(true); renderResults(); }
   });
 
@@ -112,12 +78,7 @@
   renderFilters();
   renderResults();
 
-  // --- Filters -------------------------------------------------------------
-
-  // One row: a menu for the hardware, a menu for the use case, and the search
-  // on the model name. A menu takes the same space for 5 choices or for 50.
   function renderFilters() {
-    // The search field stays in place while the menu is drawn again, so it keeps its text.
     const search = SHOW_MODEL_SEARCH && (filters.querySelector(".recipe-search") || searchField());
     filters.replaceChildren(...[
       menu("hardware", HARDWARE, state.hardware, (id) => { state.hardware = id; }),
@@ -126,9 +87,6 @@
     ].filter(Boolean));
   }
 
-  // A filter of this page: the shared filter template (js/app.js, filterMenu)
-  // with the texts of this page. On a change, the filters and the table are drawn
-  // again.
   function menu(name, options, current, set, { multiple = false } = {}) {
     const label = text(`filters.${name}`);
     return app.filterMenu({
@@ -149,31 +107,23 @@
     input.id = "recipe-filter-model";
     input.placeholder = text("filters.modelPlaceholder");
     input.addEventListener("input", () => { state.query = input.value.trim(); renderResults(); });
-    // The placeholder names the field for the eye; the label names it for screen readers.
     const label = el("label", "sr-only", [text("filters.model")]);
     label.htmlFor = input.id;
     return el("div", "recipe-search", [label, input]);
   }
 
-  // --- Results -------------------------------------------------------------
-
   function renderResults() {
     const query = state.query.toLowerCase();
     const matches = (r) =>
-      // A recipe shows when it fits at least one of the ticked use cases.
       (!state.useCases.length || (r.useCases || []).some((id) => state.useCases.includes(id))) &&
       (!query || `${r.publisher}/${r.model}`.toLowerCase().includes(query));
 
-    // With a hardware type selected: its recipes, then the generic recipes of its vendor.
-    // Each recipe names its hardware, so the two sets need no heading.
     const generic = state.hardware && genericFor(state.hardware);
     const visible = (state.hardware
       ? [...RECIPES.filter((r) => r.hardware === state.hardware), ...RECIPES.filter((r) => r.hardware === generic)]
       : RECIPES
     ).filter(matches);
 
-    // The sheet always shows a recipe of the list: when the filters hide the
-    // selected recipe, the first recipe of the list takes its place.
     if (!visible.some((r) => r.id === state.selected)) state.selected = visible.length ? visible[0].id : "";
 
     if (visible.length) results.replaceChildren(...visible.map(resultRow));
@@ -187,8 +137,6 @@
     renderSheet();
   }
 
-  // The list scrolls inside its box: the selected recipe stays in view there,
-  // without a move of the page.
   function revealSelected() {
     const box = results.closest(".data-panel__scroll");
     const row = results.querySelector(".data-table__row.is-selected");
@@ -200,14 +148,9 @@
     else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
   }
 
-  // The column headings of the table. The headings of the facts have a pop-up
-  // with their description.
   function renderColumns() {
     const columns = document.getElementById("recipe-columns");
     if (!columns) return;
-    // A column title. The table shows the short title when there is one
-    // (columnsShort); the full name (columns) stays for screen readers, for the
-    // hover text, for the pop-up and for the facts of the card.
     const heading = (key, tip, className) => {
       const label = text(`columns.${key}`);
       const shown = shortTitle(key);
@@ -232,11 +175,6 @@
     ]));
   }
 
-  // The heading of the use cases, with a "?" button. The button opens a pop-up
-  // with the sources of the benchmark data that the use cases read, and their
-  // links. It is a popover: a click or a tap opens it, Escape or a click outside
-  // closes it, and the keyboard reaches its links after the button.
-  // The short title of a column, or its full name when it has none.
   function shortTitle(key) {
     return app.t(`recipes.columnsShort.${key}`, { optional: true }) || text(`columns.${key}`);
   }
@@ -244,8 +182,6 @@
   function useCaseHeading() {
     const label = text("columns.useCase");
     const shown = shortTitle("useCase");
-    // The title carries the ⓘ: its pop-up explains each use case, one per line
-    // ("Conversation: …"). The words in the rows have no ⓘ of their own.
     const name = el("span", "explain", [shown]);
     setTip(name, text("tips.kinds.useCase"), label, USE_CASES
       .map((useCase) => `${text("filters.name", { name: useCase.label })} ${text(`tips.useCases.${useCase.id}`)}`)
@@ -256,12 +192,8 @@
     return cell;
   }
 
-  // One row for each recipe. The row takes a click; the model name is a button,
-  // for the keyboard and for screen readers.
   function resultRow(r) {
     const selected = r.id === state.selected;
-    // The model, its publisher, and "hardware · server", which shows instead of the
-    // publisher on narrow screens, where the table is a list (CSS).
     const pick = el("button", "recipe-pick", [
       el("span", "recipe-pick__model", [r.model]),
       el("span", "recipe-pick__publisher", [r.publisher]),
@@ -269,7 +201,6 @@
     ]);
     pick.type = "button";
     pick.setAttribute("aria-pressed", String(selected));
-    // The use cases in plain words: the ⓘ of the column title explains them.
     const useCases = (r.useCases || []).map((id) => text(`useCases.${id}`)).join(", ");
     const row = el("tr", `data-table__row${selected ? " is-selected" : ""}`, [
       el("td", "recipe-cell-model", [pick]),
@@ -284,42 +215,29 @@
       state.selected = r.id;
       setSheetShown(true);
       renderResults();
-      // The list is drawn again: the focus goes to the new button of the row, so
-      // the keyboard keeps its place. The focus ring shows only when the row was
-      // chosen with the keyboard (a click from a key has no pointer: detail 0).
       const fromKey = event.detail === 0;
       results.querySelector(".data-table__row.is-selected .recipe-pick")?.focus({ preventScroll: true, focusVisible: fromKey });
-      // When the sheet is under the list, bring it into view.
       if (matchMedia("(max-width: 900px), (max-aspect-ratio: 1/1)").matches) sheet.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     return row;
   }
 
-  // The context length as a bar, on a log scale from 16K tokens to the longest
-  // recipe, then its value. A recipe that does not set it uses the default of the model server.
   function contextBar(tokens) {
     const longest = Math.max(...RECIPES.map((r) => r.facts.context || 0));
     const low = Math.log2(16384);
     const width = tokens ? Math.max(6, ((Math.log2(tokens) - low) / (Math.log2(longest) - low)) * 100) : 0;
     const fill = el("i");
     fill.style.width = `${width}%`;
-    // No length in the recipe (the model server's default): no bar, since there is
-    // nothing to draw; the word starts at the left edge of the column.
     return el("span", `recipe-context${tokens ? "" : " is-default"}`, [
       tokens && el("span", "recipe-context__bar", [fill]),
       el("span", "recipe-context__value", [tokens ? `${Math.round(tokens / 1024)}K` : text("columns.contextDefault")]),
     ]);
   }
 
-  // Yes or no in the table: the shared mark (js/app.js), the word for screen readers.
   function mark(on) {
     return app.mark(on, { yes: text("facts.yes"), no: text("facts.no") });
   }
 
-  // --- Pop-ups ---------------------------------------------------------------
-
-  // A tag shows its description in a pop-up when the pointer is on it: the
-  // same pop-up as on the stack page. A touch screen has no hover, so it shows no pop-up.
   setUpTips();
   function setUpTips() {
     const tip = document.getElementById("tip");
@@ -334,10 +252,8 @@
       kind.textContent = node.dataset.tipKind;
       name.textContent = node.dataset.tipName;
       description.textContent = node.dataset.tipText;
-      // A text of several lines (the use cases) keeps its lines.
       description.style.whiteSpace = "pre-line";
 
-      // Above the tag when there is room, otherwise below; always on screen.
       const box = node.getBoundingClientRect();
       const margin = 8;
       tip.style.transform = "translate(0, 0)";
@@ -359,18 +275,14 @@
       if (node) show(node); else hide();
     });
     body.addEventListener("pointerleave", hide);
-    // A click draws the list again, so the tag under the pointer is a new element.
     body.addEventListener("click", hide);
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
     window.addEventListener("scroll", hide, { passive: true });
     window.addEventListener("resize", hide);
   }
 
-  // --- The recipe sheet ----------------------------------------------------
-
   function renderSheet() {
     const r = byId.get(state.selected);
-    // The address follows the selected recipe, so a visitor can share it.
     history.replaceState(null, "", r ? `#${r.id}` : location.pathname + location.search);
     if (!r) {
       sheetContent.replaceChildren(el("p", "recipe-empty", [text("noSelection")]));
@@ -387,13 +299,8 @@
       return tab;
     }));
 
-    // The facts of the recipe, in the shared card layout: each label above its value,
-    // in two columns. A wide fact takes the full width.
-    // `group`: the first fact of the second group ("what it can do"), with the rule above it.
     const fact = (label, value, wide, group) => [el("div", ["card__fact", wide && "is-wide", group && "is-group-start"].filter(Boolean).join(" "), [el("dt", null, [label]), el("dd", null, [value])])];
     const list = el("dl", "card__facts card__facts--two", [
-      // Short facts in pairs; long facts (the image, the use cases) on a full row.
-      // The publisher first, with the model card, since the title is the model alone.
       ...fact(text("facts.publisher"), r.publisher),
       ...fact(text("facts.model"), link(text("sheet.modelCard"), `https://huggingface.co/${r.publisher}/${r.model}`)),
       ...fact(text("columns.hardware"), r.hardwareLabel),
@@ -406,8 +313,6 @@
     ]);
 
     sheetContent.replaceChildren(...[
-      // The card head, as on the stack page: the kind, the model, the server and the
-      // hardware in one sentence, then the facts.
       el("div", "recipe-sheet__head", [
         el("p", "card__kind", [text("sheet.kind")]),
         el("h2", "card__title", [r.model]),
@@ -428,17 +333,11 @@
     ].filter(Boolean));
   }
 
-  // Yes or no in the card: the check or cross of the table, then the word, both
-  // in the color of the mark (no: caption grey; yes: the color of the check).
   function yesNo(on) {
     return app.mark(on, { yes: text("facts.yes"), no: text("facts.no"), word: true });
   }
 
-  // The use cases of a recipe in the card, then where they come from: the sources
-  // of the benchmark data, with their links (they used to sit in a pop-up on the
-  // column title).
   function useCasesFact(r) {
-    // The use cases in the type of the card text ("vLLM on GB10"), then the note.
     const uses = el("span", "card__use-cases", [(r.useCases || []).map((id) => text(`useCases.${id}`)).join(", ")]);
     const sources = (data.benchmarks && data.benchmarks.sources) || [];
     if (!sources.length) return uses;
@@ -446,7 +345,6 @@
     return el("span", null, [uses, el("span", "card__note", [text("useCases.credit"), ...links, "."])]);
   }
 
-  // The steps to install the recipe. Shown only when the stack repository is public.
   function useThisRecipe(r) {
     const env = [`HARDWARE_TARGET=${r.hardware}`, `MODEL_NAME=${r.model}`, `MODEL_ORG=${r.publisher}`, `MODEL_SERVER=${r.server}`].join("\n");
     return el("section", "recipe-use-panel", [
@@ -464,10 +362,7 @@
     node.dataset.tipText = description;
   }
 
-  // A file, or a command, in the dark panel with the Copy button. In a YAML or
-  // .env file the keys and the comments have their own colors.
   function codeBlock(content, modifier, name = "") {
-    // The shared Copy button (js/app.js, copyButton).
     const copy = app.copyButton(() => content, { copy: text("sheet.copy"), copied: text("sheet.copied"), failed: text("sheet.copyFailed") });
     const pre = el("pre");
     if (/\.ya?ml$|^\.env$/.test(name)) pre.append(...highlight(content));
@@ -475,7 +370,6 @@
     return el("div", `code-block ${modifier || ""}`.trim(), [pre, copy]);
   }
 
-  // The lines of a YAML or .env file, with the keys and the comments in spans.
   function highlight(content) {
     return content.split("\n").flatMap((line, i) => {
       const parts = [];
@@ -497,11 +391,8 @@
     return a;
   }
 
-  // --- Helpers -------------------------------------------------------------
-
   function unique(values) { return [...new Set(values)]; }
 
-  // Makes an element. Empty children (null, false, "") are left out.
   function el(tag, className, children = []) {
     const node = document.createElement(tag);
     if (className) node.className = className;
