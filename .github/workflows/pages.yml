@@ -1,11 +1,8 @@
-# Publishes the site to GitHub Pages (opencairn.ai) on every push to main.
-# Only public/ is uploaded: the other files of the repository are not part of the site.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-  # Publish again without a new commit (Actions tab > Run workflow, from main).
   workflow_dispatch:
 
 permissions:
@@ -13,7 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-# One deploy at a time. A newer push waits; it does not cancel a deploy in progress.
 concurrency:
   group: pages
   cancel-in-progress: false
