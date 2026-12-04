@@ -26,7 +26,7 @@ window.CAIRN_COPY.fr = {
     label: "Pages",
     menu: "Menu",
     hello: "Hello World",
-    stack: "LaStack",
+    stack: "La stack",
     recipes: "Recettes de modèle",
     roadmap: "Feuille de route",
   },
@@ -87,10 +87,8 @@ window.CAIRN_COPY.fr = {
     ],
 
     what: {
-      title: "Cairn est une pile d’IA à code source ouvert que votre organisation déploie et exploite sur une infrastructure qu’elle contrôle",
-      stack: "Explorez LaStack",
-      contact: "Faites-nous signe",
-      contactUrl: "mailto:bonjourhi@opencairn.ai",
+      title: "OpenCairn est une pile d’IA à code source ouvert que votre organisation déploie et exploite sur une infrastructure qu’elle contrôle",
+      stack: "Explorez la stack",
     },
 
     principles: [
@@ -117,7 +115,7 @@ window.CAIRN_COPY.fr = {
     ],
 
     carousel: {
-      label: "Notre approche pour bâtir Cairn",
+      label: "Notre approche pour bâtir OpenCairn",
       pause: "Mettre le carrousel en pause",
       play: "Lancer le carrousel",
       position: "{index} sur {count} : {name}",
@@ -161,7 +159,7 @@ window.CAIRN_COPY.fr = {
   diagram: {
     title: "Une architecture de référence pour l’IA auto-hébergée",
     label: "Architecture de la pile d’inférence d’IA à code source ouvert",
-    heading: "LaStack, couche par couche, composant par composant",
+    heading: "La stack OpenCairn, couche par couche, composant par composant",
     hint: "Sélectionnez une case pour voir son rôle.",
     sheet: {
       components: "Composants",
@@ -425,7 +423,7 @@ window.CAIRN_COPY.fr = {
   roadmap: {
     title: "La feuille de route de la pile",
     lead: "Ce sur quoi nous travaillons maintenant, ce qui vient ensuite, et où va la pile après.",
-    heading: "Suivez le travail sur LaStack",
+    heading: "Suivez le travail sur la stack OpenCairn",
     hint: "Sélectionnez une couche pour la voir sur la page de la pile.",
     listLabel: "Les éléments de la feuille de route",
     feedback: "Dites-nous ce qui manque",
@@ -502,8 +500,6 @@ window.CAIRN_COPY.fr = {
     collaboration: "Une collaboration de recherche entre {mozilla} et {mila}",
     a: "Une",
     role: "collaboration de recherche",
-    contact: "Faites-nous signe",
-    contactUrl: "mailto:bonjourhi@opencairn.ai",
     report: "Signalez une vulnérabilité",
     reportUrl: "mailto:security@opencairn.ai?subject=Signalement%20de%20vuln%C3%A9rabilit%C3%A9",
     mozilla: { name: "Mozilla", url: "https://www.mozilla.org/fr/" },

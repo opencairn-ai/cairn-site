@@ -24,7 +24,7 @@ window.CAIRN_COPY.en = {
     label: "Pages",
     menu: "Menu",
     hello: "Hello World",
-    stack: "LaStack",
+    stack: "The stack",
     recipes: "Model Recipes",
     roadmap: "Roadmap",
   },
@@ -36,7 +36,7 @@ window.CAIRN_COPY.en = {
     download: "Download schema",
     downloadBusy: "Preparing schema…",
     downloadFailed: "Download failed. Try again.",
-    contact: "Drop us a pebble",
+    contact: "Drop us a line",
     contactUrl: "mailto:bonjourhi@opencairn.ai",
     github: "Contribute on GitHub",
     githubUrl: "https://github.com/opencairn-ai",
@@ -85,10 +85,8 @@ window.CAIRN_COPY.en = {
     ],
 
     what: {
-      title: "Cairn is an open source AI stack that your organization deploys and runs on infrastructure it controls",
-      stack: "Explore LaStack",
-      contact: "Drop us a pebble",
-      contactUrl: "mailto:bonjourhi@opencairn.ai",
+      title: "OpenCairn is an open source AI stack that your organization deploys and runs on infrastructure it controls",
+      stack: "Explore the stack",
     },
 
     principles: [
@@ -115,7 +113,7 @@ window.CAIRN_COPY.en = {
     ],
 
     carousel: {
-      label: "Our approach to building Cairn",
+      label: "Our approach to building OpenCairn",
       pause: "Pause the carousel",
       play: "Play the carousel",
       position: "{index} of {count}: {name}",
@@ -159,7 +157,7 @@ window.CAIRN_COPY.en = {
   diagram: {
     title: "A reference architecture for self-hosted AI",
     label: "Architecture of the open source AI inference stack",
-    heading: "LaStack, layer by layer, component by component",
+    heading: "The OpenCairn stack, layer by layer, component by component",
     hint: "Select any box to see what it does.",
     sheet: {
       components: "Components",
@@ -421,8 +419,8 @@ window.CAIRN_COPY.en = {
   roadmap: {
     title: "The roadmap of the stack",
     lead: "What we work on now, what comes next, and where the stack goes after that.",
-    heading: "Follow the work on LaStack",
-    hint: "Select a layer to see it on the Stack page.",
+    heading: "Follow the work on the OpenCairn stack",
+    hint: "Select a layer to see it on the stack page.",
     listLabel: "Roadmap items",
     feedback: "Tell us what’s missing",
     filters: {
@@ -443,7 +441,7 @@ window.CAIRN_COPY.en = {
       next: { name: "Next" },
       later: { name: "Later" },
     },
-    layerLink: "See {layer} on the Stack page",
+    layerLink: "See {layer} on the stack page",
     workstreams: {
       deploy: {
         name: "Deploy",
@@ -498,8 +496,6 @@ window.CAIRN_COPY.en = {
     collaboration: "A research collaboration between {mozilla} and {mila}",
     a: "A",
     role: "Research collaboration",
-    contact: "Drop us a pebble",
-    contactUrl: "mailto:bonjourhi@opencairn.ai",
     report: "Report a vulnerability",
     reportUrl: "mailto:security@opencairn.ai?subject=Vulnerability%20report",
     mozilla: { name: "Mozilla", url: "https://www.mozilla.org/en-US/" },
