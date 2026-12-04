@@ -498,7 +498,7 @@ window.CAIRN_COPY.fr = {
   // La page Feuille de route : une liste en trois parties (Maintenant, Ensuite, Plus tard), une ligne par élément.
   roadmap: {
     title: "La feuille de route de la pile",
-    lead: "Ce sur quoi nous travaillons maintenant, ce qui vient ensuite, et où va la pile après. Nous ne construisons pas les composants : pour chaque couche, nous écrivons une spécification et un contrat d’interface, testons des composants à code source ouvert selon ceux-ci, intégrons le plus adapté, et publions les deux une fois la couche livrée.",
+    lead: "Ce sur quoi nous travaillons maintenant, ce qui vient ensuite, et où va la pile après.",
     // La barre de section au-dessus du tableau : le titre, et l’indication dessous.
     heading: "Suivez le travail sur LaStack",
     hint: "Sélectionnez une couche pour la voir sur la page de la pile.",
