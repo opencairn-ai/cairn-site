@@ -741,46 +741,6 @@ h1 {
 .label .status-mark { display: inline-block; margin-left: 0.4em; vertical-align: 0.05em; }
 .comp .label .status-mark { display: none; }
 
-/* "Now" tag (Figma 48-4): on the name's line of a box the team works on now, to
-   its right. On phones it goes under the name, even when the box gets taller.
-   Pink with white text, JetBrains Mono 12px Medium, 24px high, 6px padding, 3px
-   corners. Its width follows the word ("Now", "En cours") instead of the 140px of
-   the Figma frame. */
-[data-now] > .label {
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-/* If a name ever gets narrower than its longest word, it is cut with a hyphen in
-   the page's language, not anywhere. */
-[data-now] > .label > .label__name { min-width: 0; hyphens: auto; }
-/* A layer name is one or two short words: never cut, the tag follows it. */
-.layer[data-now] > .label { justify-content: flex-start; }
-.layer[data-now] > .label > .label__name { min-width: auto; hyphens: manual; }
-
-@container arch (max-width: 640px) {
-  [data-now] > .label { flex-direction: column; gap: 4px; }
-  .layer[data-now] > .label { align-items: flex-start; }
-}
-
-.now-tag {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 6px;
-  border-radius: 3px;
-  background: var(--color-pink);
-  color: #fff;
-  font-family: "JetBrains Mono", var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: normal;
-  white-space: nowrap;
-}
-
 /* The rule of the layout: the four core layers make a matrix, and a full-width
    row is shared by all of them. The client row, the line, the core (the matrix
    and the Registry row), then the cross-cutting rows. */
@@ -861,9 +821,8 @@ h1 {
 }
 
 /* The column of the row names: wide enough for the longest name on one line
-   in English and in French ("Plan de contrôle", 8.7em), and for "Sécurité" with
-   its "En cours" tag beside it (9.4em). */
-.layer--row > .label { flex: 0 0 9.5em; }
+   in English and in French ("Plan de contrôle", 8.7em). */
+.layer--row > .label { flex: 0 0 9.25em; }
 .layer--row .comp { padding: calc(0.35em + 1px) calc(0.5em + 1px); }
 
 /* Local / Server line. The API point sits on the dashes and links both sides. */
@@ -1175,16 +1134,6 @@ h1 {
   .cross .layer--row > .label { flex: none; }
 }
 
-/* Control Plane: its four boxes share one row only on a wide schema. Narrower, it
-   has two boxes per row, so the long French names ("Déploiement et cycle de vie")
-   stay on one line with their "En cours" tag. Phones: one per row. */
-@container arch (min-width: 641px) and (max-width: 1479px) {
-  .layer--control .layer__items {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* Phones: everything in a single column. */
 @container arch (max-width: 640px) {
   .cross { margin-top: 0.6em; }
@@ -1206,10 +1155,9 @@ h1 {
      ignores min-height: min-content, so without this the cap wins and the last
      layers spill out under the cross-cutting rows. */
   .core { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; max-height: none; }
-  /* Four French names do not fit on one line. Two columns keep every word whole.
-     The Control Plane keeps one box per line, like the rows above it: two of its
-     long names carry the "Now" tag. */
-  .layer--registry .layer__items {
+  /* Four French names do not fit on one line. Two columns keep every word whole. */
+  .layer--registry .layer__items,
+  .layer--control .layer__items {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
